@@ -184,6 +184,15 @@ class ScriptCheck(unittest.TestCase):
         self.assertEqual(scriptcheck.FORMATS["mini"], (750, 1300))
         self.assertEqual(scriptcheck.FORMATS["deep"], (1500, 3500))
 
+    def test_warns_when_where_opening_and_flat_arc(self):
+        boring = "Kemarin aku di kantor dan meeting berjalan sangat membosankan tanpa ada satu pun keputusan penting yang diambil oleh tim."
+        flat = "Semua orang duduk diam mendengarkan penjelasan panjang dari awal sampai akhir acara berlangsung tanpa ada perubahan sama sekali."
+        paras = [boring] + [flat] * 7
+        r = scriptcheck.check("\n\n".join(paras), names=[], sources=[], lo=100, hi=500, hook_min=0, mode="story", require_sources=False)
+        joined = "\n".join(r["warnings"])
+        self.assertIn("When & Where", joined)
+        self.assertIn("flat arc (kora-kora)", joined)
+
 
 if __name__ == "__main__":
     unittest.main()

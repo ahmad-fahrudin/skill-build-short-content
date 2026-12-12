@@ -35,6 +35,13 @@ tapi telah tentang tetapi tiga tidak tujuh untuk waktu yang""".split())
 
 BAD = re.compile(r"[0-9;()\[\]—–\"“”]|--|(?<=\w)-(?=\s)|(?<=\s)-(?=\w)")
 MID_TURN = re.compile(r"\b(but|yet|until|then|however|tapi|tetapi|namun|padahal|ternyata|sampai|hingga|lalu|kemudian|justru)\b", re.I)
+REHOOK_TURN = re.compile(r"\b(but|yet|however|although|except|turns out|instead|tapi|tetapi|namun|padahal|ternyata|meskipun|walau|walaupun|justru|masalahnya)\b", re.I)
+WHEN_WHERE_OPEN = re.compile(
+    r"^\s*(kemarin|minggu lalu|bulan lalu|tahun lalu|suatu hari|pada suatu hari|waktu itu|dulu|"
+    r"yesterday|last (?:week|month|year)|one day|a few (?:days|weeks) ago)\b"
+    r"[^.?!]{0,40}\b(di|ke|pas|saat|ketika|at|in|went to|was at)\b",
+    re.I,
+)
 
 
 def load(path):
@@ -81,10 +88,16 @@ def check(text, names=(), sources=(), lo=750, hi=1300, hook_min=60, mode="story"
         _, verdict, _, _ = hookscore(" ".join(hook), mode=mode)
         if verdict < hook_min:
             errors.append(f"opening scores {verdict} on hookscore.py (need {hook_min}): '{' '.join(hook)[:70]}'")
+        if WHEN_WHERE_OPEN.search(paras[0]):
+            warns.append("opening starts with 'When & Where' - lead with the What-Why Combo (what happens and why it matters to the viewer)")
         if len(paras) >= 3:
             mid = paras[max(1, len(paras) * 2 // 5): max(2, len(paras) * 3 // 5)]
             if not any("?" in p or MID_TURN.search(p) for p in mid):
                 warns.append("no turn near the middle - a question or reversal around 45% resets attention")
+        if len(paras) >= 8:
+            rehooks = sum(1 for p in paras[1:-1] if "?" in p or REHOOK_TURN.search(p))
+            if rehooks < 2:
+                warns.append("flat arc (kora-kora) - add rollercoaster rehooking turns ('tapi', 'namun', 'ternyata', 'but', 'turns out') between beats")
     if require_sources and not sources:
         warns.append("no sources listed (pass --no-sources for original fiction)")
     return {"words": total, "paragraphs": len(paras), "errors": errors, "warnings": warns}

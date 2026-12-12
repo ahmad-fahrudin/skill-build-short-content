@@ -1,6 +1,6 @@
 # Storytelling Genre Playbooks (Auto-Selection Matrix)
 
-Automatically match the user's topic to one of the four archetypes below. State the chosen archetype in 1 line at the start so the user can override it if desired.
+Automatically match the user's topic to one of the five archetypes below. State the chosen archetype in 1 line at the start so the user can override it if desired. Apply the 5 retention mechanics from [modern-storytelling.md](modern-storytelling.md) across every archetype (3-Second Rule, What-Why Combo, Rollercoaster rehooking, Hero vs Villain, Easy-to-Share Ending).
 
 ## 1. Auto-Detection Matrix
 
@@ -10,6 +10,7 @@ Automatically match the user's topic to one of the four archetypes below. State 
 | `horror_mystery` | Unexplained disappearances, true crime, creepypasta, eerie incidents, abandoned places, psychological dread | `sensory-cold-open`, `the-anomaly`, `forbidden-record`, `in-media-res` | Deliberate atmospheric build, `[pause]` before anomalies, witness/log shifts, unsettling climax | **Strict** for True Crime/real cases; **Creative** for fiction horror | `create-video-content`: `horror_noir` / `editor-film-pro`: `horror_noir` |
 | `history_myth` | Historical turning points, biographies, forgotten empires, Ramayana/Mahabharata/folklore retellings, court records | `human-anchor`, `forbidden-record`, `the-origin`, `dramatic-paradox` | Human-centered opening, chronological tension, clear separation between primary record and later myth | **Strict** (`sourcekit.py` + `factcheck.md`) | `create-video-content`: `archival` / `editor-film-pro`: `archival` |
 | `fiction_philosophy` | Original short stories, philosophical parables, Stoic/existential essays, character-driven drama | `in-media-res`, `the-question`, `dramatic-paradox`, `sensory-cold-open` | Lyrical but spoken-clean sentences, internal conflict escalation, lingering final thought | **Creative** (internal consistency, `--no-sources`) | `create-video-content`: `philosophy_dark` / `editor-film-pro`: `philosophy_dark` |
+| `creator_story` | Educational explainers, personal branding, business/career lessons, creator breakdowns, high-retention Shorts/Reels/talking-head YouTube | `the-question`, `contrarian-flip`, `the-mistake`, `the-statistic`, `the-superlative` | **3-Second Rule** stop-scroll + **What-Why Combo**, rapid **Rollercoaster rehooking** every 1–2 beats, **Audience = Hero** | **Verified** if citing studies/metrics; **Experience/Logic** (`--no-sources`) for personal essays | `editor-film-pro`: `investigative` or `talking_head` / `create-video-content`: `dark_doc` |
 
 ---
 
@@ -44,6 +45,14 @@ Automatically match the user's topic to one of the four archetypes below. State 
 3. **~45% Midpoint Turn**: A realization, encounter, or reversal that reframes the problem.
 4. **Climax**: The decisive choice or moment of stillness.
 5. **Final Line**: One resonant sentence that lingers after the video ends.
+
+### E. `creator_story` — Modern Storytelling (5-Part Retention Engine)
+Full rules in [references/modern-storytelling.md](modern-storytelling.md):
+1. **0–3 s The 3-Second Rule**: Stop the scroll (*"Ini apaan nih?"*) with a direct question, contrarian claim, specific number, earned superlative, or weird/unexpected `[ON SCREEN: ...]` visual. Zero greetings.
+2. **Setup — The What-Why Combo**: Open with **What happens + Why it matters to the viewer**—never mundane *When & Where* (*"Kemarin aku di kantor..."*).
+3. **Body — The Rollercoaster Arc (Rehooking)**: Avoid a flat *kora-kora* single arc. After every resolved tip or beat, trigger a new open loop using pivot words (`tapi`, `ternyata`, `namun`, `meskipun`, `but`, `turns out`).
+4. **Conflict — Hero vs "Villain"**: Frame **the Audience as the Hero**, their core obstacle (*rasa malas*, *nunda-nunda*, *perfeksionis*, broken habit) as the **Villain**, and **you (the Creator) as the Guide** handing them concrete tools to win.
+5. **Close — The Easy-to-Share Ending**: Close on **one crisp, screenshot-worthy sentence** a viewer can repost or repeat to a friend over coffee (no multi-point recap).
 
 ---
 

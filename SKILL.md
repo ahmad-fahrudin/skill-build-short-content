@@ -3,13 +3,15 @@ name: yt-storytelling
 description: >-
   Bilingual (Indonesian & English) YouTube storytelling pre-production, scriptwriting,
   and growth workflow. Auto-adapts across Dark Science/Engineering Docs (Depth Theory /
-  Lemmino), Horror/Mystery/True Crime, History/Biography/Mythology, and Original Fiction/
-  Philosophy. Covers primary-source research & independent fact-checking, 5-hook scoring,
-  teleprompter-ready .md script generation (for talking-head recording or create-video-content
-  faceless AI production), title/thumbnail packaging, plus post-record/post-publish tools
-  (dead-air cut lists, chapters, Shorts extraction, SEO, retention diagnostics, channel audit).
-  Use when the user asks to research, outline, write, hook-test, package, or optimize a
-  storytelling YouTube video or script.
+  Lemmino), Horror/Mystery/True Crime, History/Biography/Mythology, Original Fiction/
+  Philosophy, and Modern Creator/Educational Storytelling (`creator_story`). Covers
+  primary-source research & independent fact-checking, 5-hook scoring, Modern Storytelling
+  retention mechanics (3-Second Rule, What-Why Combo, Rollercoaster rehooking, Hero vs
+  Villain, Easy-to-Share Ending), teleprompter-ready .md script generation (for talking-head
+  recording or create-video-content faceless AI production), title/thumbnail packaging, plus
+  post-record/post-publish tools (dead-air cut lists, chapters, Shorts extraction, SEO,
+  retention diagnostics, channel audit). Use when the user asks to research, outline, write,
+  hook-test, package, or optimize a storytelling YouTube video or script.
 ---
 
 # YouTube Storytelling Studio (`yt-storytelling`)
@@ -22,7 +24,7 @@ A unified, bilingual (Indonesian & English) storytelling workflow adapted for An
 
 1. **Voice First (`voice.md`)**: Always read `$SKILL_DIR/voice.md` before writing a single line. Words that do not sound like the creator fail on camera and in voiceovers.
 2. **Zero Fabrication**: Never invent numbers, dates, studies, quotes, or sources. If a factual story needs a figure you do not have, search/verify it or leave it out.
-3. **Auto-Genre Intelligence**: Automatically classify the user's topic into the right narrative playbook in [references/genre-playbooks.md](references/genre-playbooks.md) (`dark_doc`, `horror_mystery`, `history_myth`, or `fiction_philosophy`) and adapt pacing, hooks, and source rigor accordingly.
+3. **Auto-Genre Intelligence**: Automatically classify the user's topic into the right narrative playbook in [references/genre-playbooks.md](references/genre-playbooks.md) (`dark_doc`, `horror_mystery`, `history_myth`, `fiction_philosophy`, or `creator_story`) and apply the 5 retention mechanics in [references/modern-storytelling.md](references/modern-storytelling.md). State which genre you chose and why in 1 line.
 4. **Deliverable First**: Output a clean, copy-ready **`.md` script file** using [templates/script-output.md](templates/script-output.md) — formatted for **talking-head recording** (readable aloud, one breath per paragraph, `[ON SCREEN: ...]` visual directions) AND including a ready-to-copy `script.txt` block compatible with `create-video-content` if the user wants full AI research/faceless visuals.
 
 ## Pre-Production & Script Workflow
@@ -30,7 +32,7 @@ A unified, bilingual (Indonesian & English) storytelling workflow adapted for An
 ### 1. Intake & Auto-Setup (Keep it fast)
 If the user only gave a topic/idea, confirm or infer cleanly:
 - **Language**: Indonesian, English, or requested language.
-- **Genre Auto-Pick**: Select `dark_doc` / `horror_mystery` / `history_myth` / `fiction_philosophy` per [references/genre-playbooks.md](references/genre-playbooks.md) and state which one you chose and why in 1 line.
+- **Genre Auto-Pick**: Select `dark_doc` / `horror_mystery` / `history_myth` / `fiction_philosophy` / `creator_story` per [references/genre-playbooks.md](references/genre-playbooks.md) and state which one you chose and why in 1 line.
 - **Target Format**: `short` (~45–60 s, 100–240 words), `mini` (~5–8 min, 750–1,300 words), or `deep` (~10–20+ min, 1,500–3,500 words).
 
 ### 2. Research & Primary Source Gate
@@ -56,11 +58,11 @@ Write the narration paragraph by paragraph:
 - **30–75 words per paragraph**: one breath for talking-head delivery, one clean beat for TTS/teleprompter.
 - **Written for the ear**: short-to-medium sentences; spell out numbers as words (`lima puluh meter`, `twenty-four hours`) in spoken lines; avoid em-dashes, brackets, semicolons, or double quotes inside spoken text so teleprompters, voice models, and captions never trip.
 - **Visual Direction**: attach `[ON SCREEN: ...]` after each paragraph describing what the viewer sees (real footage, `anim2d` diagram, archival document, or presenter beat).
-- **Narrative Spine**:
-  - **0–15 s**: Hook + immediate tension/promise (no `"Halo guys"`, no `"Before we start"`, no subscribe begging).
-  - **~45% Midpoint Turn**: a reversal, contradiction, or deeper question that resets attention.
-  - **Climax & Payoff**: explicitly pay off the opening question/paradox.
-  - **Close**: one clean closing line (optional single CTA).
+- **Narrative Spine** (follow [references/modern-storytelling.md](references/modern-storytelling.md)):
+  - **0–3 s (The 3-Second Rule) + What-Why Combo**: Open immediately with a scroll-stopping hook (question, contrarian statement, specific number, earned superlative, or unexpected `[ON SCREEN: ...]` visual) + **What & Why** (what happens and why it matters to the viewer). Never open with `"Halo guys"`, subscribe begging, or boring *When & Where* setups (*"Kemarin aku di kantor..."*).
+  - **Rollercoaster Arc (Rehooking, Not *Kora-Kora*)**: Never write a single rise-and-fall arc. Add a **rehook / pivot turn** (`tapi`, `namun`, `ternyata`, `meskipun`, `but`, `turns out`) every 1–2 beats so each resolved point opens the next question, including a sharp **~45% Midpoint Turn**.
+  - **Hero vs "Villain"**: Anchor the tension against a clear obstacle ("Villain"). For `creator_story`, frame **Audience = Hero**, **Obstacle = Villain** (*rasa malas*, *perfeksionis*, broken habit), and **Creator = Guide** giving tools to win.
+  - **Climax & Easy-to-Share Ending**: Explicitly pay off the opening promise, then close on **one crisp, screenshot-worthy takeaway sentence** viewers can repost or retell to a friend over coffee (no multi-point recap or drawn-out outro).
 
 Validate with `scriptcheck.py` before delivering:
 

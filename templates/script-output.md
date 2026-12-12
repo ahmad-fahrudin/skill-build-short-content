@@ -1,9 +1,12 @@
 # [Judul Proyek / Working Title]
 
-- **Genre Otomatis**: `dark_doc` | `horror_mystery` | `history_myth` | `fiction_philosophy`
+- **Genre Otomatis**: `dark_doc` | `horror_mystery` | `history_myth` | `fiction_philosophy` | `creator_story`
 - **Bahasa**: Indonesia / English
 - **Format & Estimasi Durasi**: `short` / `mini` / `deep` (~X menit, ~Y kata @ 150 wpm)
 - **Mode Produksi**: Talking-head (kamera sendiri) / Faceless (`create-video-content`)
+- **Story Framing (Modern Storytelling)**:
+  - **Hero vs Villain**: Siapa Hero (audiens/tokoh) vs apa "Villain" (hambatan/konflik utama), dan peran Creator sebagai Guide (khusus `creator_story`).
+  - **What-Why Stakes**: Apa yang terjadi + kenapa penonton harus peduli sekarang (bukan pembuka *Kapan & Di Mana*).
 
 ---
 
@@ -31,33 +34,33 @@
 
 ## 3. Naskah Lengkap (Siap Baca Kamera & Arahan Visual)
 
-### Babak 1 — Pembuka & Janji Cerita (00:00)
+### Babak 1 — The 3-Second Rule & What-Why Combo (00:00)
 
-Paragraf pembuka 30–75 kata tanpa angka digit, dash panjang, tanda kurung, atau titik koma agar mulus dibaca di depan kamera maupun TTS.
+Paragraf pembuka 30–75 kata tanpa angka digit, dash panjang, tanda kurung, atau titik koma agar mulus dibaca di depan kamera maupun TTS. Rebut perhatian dalam 3 detik pertama, lalu langsung kunci dengan **What & Why** (hindari pembuka datar *Kapan & Di Mana*).
 
-`[ON SCREEN: Deskripsi visual konkret yang muncul selama paragraf ini]`
+`[ON SCREEN: Visual pembuka yang unik/kontras untuk menghentikan scroll dalam 3 detik pertama]`
 
 ---
 
-### Babak 2 — Eskalasi
+### Babak 2 — Eskalasi & Rollercoaster Rehooking
 
-Paragraf berikutnya...
+Paragraf berikutnya... Setiap satu poin atau konflik kecil selesai, segera lempar *rehook* baru (`tapi`, `namun`, `ternyata`, `but`, `turns out`) agar grafik ketegangan menyerupai *rollercoaster*, bukan *kora-kora*.
 
 `[ON SCREEN: ...]`
 
 ---
 
-### Babak 3 — Titik Balik (~45% Durasi)
+### Babak 3 — Titik Balik (~45% Durasi) & Hero vs Villain
 
-Paragraf midpoint turn yang membalik asumsi atau memperdalam misteri...
+Paragraf midpoint turn yang membalik asumsi atau memperdalam konflik melawan "Villain" utama...
 
 `[ON SCREEN: ...]`
 
 ---
 
-### Babak 4 — Klimaks & Penutup (Payoff)
+### Babak 4 — Klimaks & Easy-to-Share Ending (Payoff)
 
-Paragraf klimaks dan penyelesaian yang menjawab langsung janji di pembuka, ditutup dengan satu kalimat penutup yang membekas.
+Paragraf klimaks dan penyelesaian yang menjawab langsung janji di pembuka, lalu ditutup dengan **satu kalimat pemungkas** (*Easy-to-Share Ending*) yang simpel, kuat, layak di-*screenshot*, dan mudah diceritakan ulang saat ngopi.
 
 `[ON SCREEN: ...]`
 
