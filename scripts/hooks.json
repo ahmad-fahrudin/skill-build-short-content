@@ -1,0 +1,409 @@
+{
+ "version": "2.0-storytelling",
+ "note": "Twenty-one creator formulas plus eight bilingual (EN/ID) storytelling narrative formulas. Story hooks prioritize immediate scene/tension, paradox, concrete scale, or mystery anomaly rather than greeting or summary.",
+ "rules": [
+  "Say or show what the title promised in the first fifteen seconds. No channel intros or greetings.",
+  "One promise or one central mystery per opening.",
+  "Exact beats big: 'fifty meters beneath Tokyo' or 'tiga menit sebelum peluncuran' beats 'massive secret'.",
+  "Never open with 'Halo guys' or 'Welcome back to the channel'."
+ ],
+ "hooks": [
+  {
+   "id": "the-statistic",
+   "name": "The Statistic",
+   "mode": "creator",
+   "shape": "A concrete number said plainly, then what it means.",
+   "example": "Most new channels stop before their thirtieth video. Sembilan puluh persen berhenti sebelum video kesepuluh.",
+   "fails_when": "Dies if the number is vague or unverified.",
+   "match": [
+    "\\b\\d+(\\.\\d+)?\\s?%",
+    "\\b\\d+ (out of|in|dari) \\d+\\b",
+    "\\b\\d{2,}(,\\d{3})+\\b",
+    "\\b\\d+\\s?persen\\b"
+   ]
+  },
+  {
+   "id": "someone-elses-result",
+   "name": "Someone Else's Result",
+   "mode": "creator",
+   "shape": "A named person's result, then how they got it.",
+   "example": "One channel went from 400 subscribers to 200,000 in seven months with a single format.",
+   "fails_when": "Never invent the figure.",
+   "match": [
+    "\\bthis (channel|guy|creator|account)\\b",
+    "\\bwent from .* to\\b",
+    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b",
+    "\\bdalam (satu|dua|tiga|\\d+) (minggu|bulan|tahun)\\b"
+   ]
+  },
+  {
+   "id": "the-mistake",
+   "name": "The Mistake",
+   "mode": "creator",
+   "shape": "Name the error the viewer is probably making right now.",
+   "example": "Your first thirty seconds are why people don't finish your videos.",
+   "fails_when": "Works only if the mistake is recognizable immediately.",
+   "match": [
+    "\\byou('re| are) (probably |still )?(doing|making)\\b",
+    "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
+    "\\bstop (doing )?\\b",
+    "\\bkesalahan (terbesar|yang sering)\\b"
+   ]
+  },
+  {
+   "id": "contrarian-flip",
+   "name": "Contrarian Flip",
+   "mode": "creator",
+   "shape": "State the usual belief, then overturn it.",
+   "example": "Everyone says post every day. Semua orang mengira kapal itu tenggelam karena badai.",
+   "fails_when": "Needs proof in the next fifteen seconds.",
+   "match": [
+    "\\beveryone (says|thinks|tells you)\\b",
+    "\\bis (actually )?wrong\\b",
+    "\\bnobody (tells|talks about)\\b",
+    "\\bsemua orang (mengira|bilang|percaya)\\b",
+    "\\bternyata salah\\b"
+   ]
+  },
+  {
+   "id": "the-reveal",
+   "name": "The Reveal",
+   "mode": "creator",
+   "shape": "Promise to show a specific thing, then show it.",
+   "example": "I'm going to show you, on screen, the exact log entry.",
+   "fails_when": "Show it early.",
+   "match": [
+    "\\bI('m| am) going to show you\\b",
+    "\\bhere('s| is) (the|exactly)\\b",
+    "\\bon screen\\b",
+    "\\bdi layar ini\\b"
+   ]
+  },
+  {
+   "id": "the-superlative",
+   "name": "The Superlative",
+   "mode": "creator",
+   "shape": "The extreme case of something real.",
+   "example": "This is the deepest underwater tunnel ever built.",
+   "fails_when": "Cheap unless you name what makes it extreme.",
+   "match": [
+    "\\bthe (best|worst|fastest|easiest|only|deepest|largest)\\b",
+    "\\bnumber one\\b",
+    "\\bpaling (dalam|besar|mematikan|aneh|langka)\\b"
+   ]
+  },
+  {
+   "id": "the-clock",
+   "name": "The Clock",
+   "mode": "creator",
+   "shape": "Put a strict time limit on the payoff or event.",
+   "example": "In the next six minutes you'll see why the dam held.",
+   "fails_when": "The clock must be true.",
+   "match": [
+    "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
+    "\\bby the end of this video\\b",
+    "\\bunder \\d+\\b",
+    "\\bdalam \\d+ (detik|menit|jam)\\b"
+   ]
+  },
+  {
+   "id": "i-tried-it",
+   "name": "I Tried It",
+   "mode": "creator",
+   "shape": "A first-person experiment with a real cost.",
+   "example": "I tested this for thirty days so you don't have to.",
+   "fails_when": "Needs a real stake.",
+   "match": [
+    "\\bI (tried|spent|tested|let|gave)\\b",
+    "\\bfor \\d+ (days|weeks|months)\\b",
+    "\\bso you don'?t have to\\b",
+    "\\bsaya (coba|uji|habiskan) selama\\b"
+   ]
+  },
+  {
+   "id": "the-question",
+   "name": "The Question",
+   "mode": "creator",
+   "shape": "Ask the exact question the viewer cannot answer yet.",
+   "example": "Mengapa kota ini membangun katedral bawah tanah hanya untuk menampung air hujan?",
+   "fails_when": "Weak if it feels like trivia with no stakes.",
+   "match": [
+    "^(why|how|what|when|should|can|do|does|is|kenapa|mengapa|bagaimana|apa|siapa|kapan|apakah|benarkah)\\b",
+    "\\?\\s*$"
+   ]
+  },
+  {
+   "id": "the-before-after",
+   "name": "Before and After",
+   "mode": "creator",
+   "shape": "Two states and the cut between them.",
+   "example": "This was the valley in 1990. This is it now.",
+   "fails_when": "Needs real visual contrast.",
+   "match": [
+    "\\bbefore\\b.*\\bafter\\b",
+    "\\bthis was\\b.*\\bthis is\\b",
+    "\\bused to\\b",
+    "\\bdulu\\b.*\\bsekarang\\b"
+   ]
+  },
+  {
+   "id": "the-teardown",
+   "name": "The Teardown",
+   "mode": "creator",
+   "shape": "Take something real apart in public.",
+   "example": "I pulled the flight recorder logs and broke down every second.",
+   "fails_when": "Must examine concrete evidence.",
+   "match": [
+    "\\b(broke|break|breaking) (it )?down\\b",
+    "\\bteardown\\b",
+    "\\banalys(ed|is|e)\\b",
+    "\\bI pulled\\b",
+    "\\bmengurai\\b"
+   ]
+  },
+  {
+   "id": "the-stack",
+   "name": "The Stack",
+   "mode": "creator",
+   "shape": "Two named tools or forces combined into one result.",
+   "example": "Sonar plus thermal drift created an echo nobody recognized.",
+   "fails_when": "Both factors must be specific.",
+   "match": [
+    "\\b\\w+ (plus|\\+) \\w+\\b",
+    "\\bcombine\\b",
+    "\\btogether\\b"
+   ]
+  },
+  {
+   "id": "the-warning",
+   "name": "The Warning",
+   "mode": "creator",
+   "shape": "A cost the viewer or protagonist is about to pay.",
+   "example": "Don't upload another video until you've checked this.",
+   "fails_when": "If the cost is small the warning feels fake.",
+   "match": [
+    "\\bdo not\\b",
+    "\\bdon'?t (upload|post|publish|start)\\b",
+    "\\bbefore you\\b",
+    "\\bstop\\b",
+    "\\bjangan (pernah )?\\b"
+   ]
+  },
+  {
+   "id": "the-list",
+   "name": "The List",
+   "mode": "creator",
+   "shape": "A counted list in the first line.",
+   "example": "Seven signals that the reactor was already failing.",
+   "fails_when": "Each item must earn its place.",
+   "match": [
+    "^\\d+ \\w+",
+    "\\b(here are|these are) \\d+\\b"
+   ]
+  },
+  {
+   "id": "the-receipt",
+   "name": "The Receipt",
+   "mode": "creator",
+   "shape": "Show the primary artifact first, explain second.",
+   "example": "This is the original telegram sent at midnight.",
+   "fails_when": "Needs the real document or screenshot.",
+   "match": [
+    "\\bthis is (the|my)\\b",
+    "\\bscreenshot\\b",
+    "\\bproof\\b",
+    "\\breceipts?\\b",
+    "\\bini adalah (rekaman|dokumen|catatan)\\b"
+   ]
+  },
+  {
+   "id": "the-insider",
+   "name": "The Insider",
+   "mode": "creator",
+   "shape": "Something hidden inside a system most people overlook.",
+   "example": "Buried in footnote four of the report is a single line nobody read.",
+   "fails_when": "Never claim secret access you don't have.",
+   "match": [
+    "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
+    "\\bhidden\\b",
+    "\\bburied\\b",
+    "\\btersembunyi\\b",
+    "\\bjarang diketahui\\b"
+   ]
+  },
+  {
+   "id": "the-impossible",
+   "name": "The Impossible Claim",
+   "mode": "creator",
+   "shape": "State something that sounds impossible, then explain how it happened.",
+   "example": "The ship sailed three hundred miles without a crew on deck.",
+   "fails_when": "Must ground the claim immediately.",
+   "match": [
+    "\\bwithout\\b",
+    "\\bnever\\b",
+    "\\bin one\\b",
+    "\\bzero\\b",
+    "\\btanpa\\b",
+    "\\bmustahil\\b"
+   ]
+  },
+  {
+   "id": "the-comparison",
+   "name": "The Comparison",
+   "mode": "creator",
+   "shape": "Two named options or outcomes side by side.",
+   "example": "Two identical bridges, built ten years apart, only one survived.",
+   "fails_when": "Name both sides clearly.",
+   "match": [
+    "\\bvs\\.?\\b",
+    "\\bversus\\b",
+    "\\bwhich (one )?(is|wins)\\b",
+    "\\bsame .* (three|two) ways\\b",
+    "\\bdibandingkan\\b"
+   ]
+  },
+  {
+   "id": "the-origin",
+   "name": "The Origin",
+   "mode": "story",
+   "shape": "Where a strange event, name, or disaster really started.",
+   "example": "Semuanya berawal dari satu baut seharga dua dolar yang dipasang terbalik.",
+   "fails_when": "Must point to a concrete origin, not vague backstory.",
+   "match": [
+    "\\bevery (video|post|thing) .* starts\\b",
+    "\\bit all (starts|started)\\b",
+    "\\bthe (real )?reason\\b",
+    "\\bsemuanya (bermula|berawal) dari\\b",
+    "\\basal mula\\b"
+   ]
+  },
+  {
+   "id": "the-deadline",
+   "name": "The Deadline",
+   "mode": "creator",
+   "shape": "A real date or threshold where things changed permanently.",
+   "example": "As of October fourteenth, the island no longer appeared on naval charts.",
+   "fails_when": "Only use real verifiable dates.",
+   "match": [
+    "\\b(this|next) (week|month|year)\\b",
+    "\\bis changing\\b",
+    "\\bno longer\\b",
+    "\\bas of\\b",
+    "\\bsejak (tahun|tanggal|hari)\\b",
+    "\\btidak lagi\\b"
+   ]
+  },
+  {
+   "id": "the-direct-address",
+   "name": "The Direct Address",
+   "mode": "creator",
+   "shape": "Name exactly who or what moment this belongs to.",
+   "example": "If you ever wondered what happens at four thousand meters below sea level...",
+   "fails_when": "Narrow beats generic.",
+   "match": [
+    "^if you\\b",
+    "\\bfor (anyone|everyone|people) who\\b",
+    "\\byou specifically\\b",
+    "^(jika|kalau) kamu\\b",
+    "\\bbagi kamu yang\\b"
+   ]
+  },
+  {
+   "id": "in-media-res",
+   "name": "In Media Res",
+   "mode": "story",
+   "shape": "Drop directly into the crisis or turning point before explaining how we got there.",
+   "example": "At two eleven in the morning, every alarm on the bridge went silent at once.",
+   "fails_when": "Fails if the action is generic instead of visually specific.",
+   "match": [
+    "\\b(suddenly|at once|all at once|without warning)\\b",
+    "\\b(alarm|sirens?|engine|hull|radio|lights?|power)\\b.*\\b(went|died|stopped|failed|cut|dropped)\\b",
+    "\\b(mendadak|tiba-tiba|seketika|lampu|mesin|radio|sirene|alarm)\\b.*\\b(mati|padam|berhenti|terputus|berbunyi)\\b"
+   ]
+  },
+  {
+   "id": "sensory-cold-open",
+   "name": "Sensory Cold Open",
+   "mode": "story",
+   "shape": "Anchor exact time, place, depth, or weather to pull the viewer inside the scene.",
+   "example": "Lima puluh meter di bawah jalanan Tokyo, udara berbau beton basah dan ozon.",
+   "fails_when": "Fails if adjectives are purple prose without real physical coordinates.",
+   "match": [
+    "\\b(pukul|jam|di kedalaman|di bawah|di tengah|pada malam|dini hari|musim dingin)\\b",
+    "\\b(meters? below|feet beneath|in the middle of|at \\d+[:.]\\d+|three in the morning|midnight)\\b",
+    "\\b(subzero|pitch black|gelap gulita|sunyi|kabut)\\b"
+   ]
+  },
+  {
+   "id": "dramatic-paradox",
+   "name": "Dramatic Paradox",
+   "mode": "story",
+   "shape": "Put two verified facts side by side that should not coexist.",
+   "example": "Di atas kertas kapal itu mustahil tenggelam, namun butuh kurang dari empat puluh menit hingga hilang.",
+   "fails_when": "Fails if the contradiction isn't sharp and factual.",
+   "match": [
+    "\\b(should have been|supposed to be|on paper|by every measure)\\b.*\\b(yet|but|except|instead)\\b",
+    "\\b(seharusnya|di atas kertas|menurut logika|padahal|mustahil)\\b.*\\b(tapi|namun|nyatanya|kenyataannya|justru|kecuali)\\b"
+   ]
+  },
+  {
+   "id": "countdown-disaster",
+   "name": "Countdown to Disaster",
+   "mode": "story",
+   "shape": "Frame the quiet final minutes or hours before an irreversible event.",
+   "example": "Tiga jam sebelum gunung itu meletus, stasiun pemantau justru mencatat keheningan total.",
+   "fails_when": "Fails if the time window is invented.",
+   "match": [
+    "\\b(minutes|hours|days|seconds|menit|jam|hari|detik) (before|prior to|sebelum|menjelang)\\b",
+    "\\b(last|final|terakhir) (transmission|message|entry|radio|pesan|catatan|sinyal)\\b"
+   ]
+  },
+  {
+   "id": "the-anomaly",
+   "name": "The Anomaly",
+   "mode": "story",
+   "shape": "Spotlight one small detail that breaks the official explanation.",
+   "example": "Tim penyelamat menemukan semua barang utuh di meja, kecuali satu jam tangan yang berhenti di angka berbeda.",
+   "fails_when": "Fails if the anomaly turns out to have a trivial explanation withheld unfairly.",
+   "match": [
+    "\\b(one detail|one thing|strangely|oddly|didn't match|refused to|unexplained)\\b",
+    "\\b(satu detail|satu kejanggalan|anehnya|janggalnya|tidak masuk akal|misterius|tak pernah dijelaskan)\\b"
+   ]
+  },
+  {
+   "id": "human-anchor",
+   "name": "Human Anchor",
+   "mode": "story",
+   "shape": "Begin with one ordinary named person standing inside an extraordinary historical event.",
+   "example": "Pada pagi delapan belas November, seorang operator telegraf bernama Budi menerima pesan yang tidak pernah tercatat di buku sejarah.",
+   "fails_when": "Fails if the character is fictionalized in a factual video without telling the viewer.",
+   "match": [
+    "\\b(named|called|a young|an ordinary|seorang|bernama)\\b.*\\b(never|only|did not know|tak pernah|tidak menyangka|satu-satunya)\\b"
+   ]
+  },
+  {
+   "id": "scale-shock",
+   "name": "Scale Shock",
+   "mode": "story",
+   "shape": "Compare an unseen size, depth, pressure, or force to something familiar.",
+   "example": "Tekanan di kedalaman itu cukup untuk meremukkan baja kapal selam seperti kaleng soda dalam sekejap.",
+   "fails_when": "Fails without accurate numbers or real physical equivalents.",
+   "match": [
+    "\\b(taller than|deeper than|heavier than|enough to crush|equivalent to|size of)\\b",
+    "\\b(lebih dalam dari|lebih besar dari|setinggi|seberat|setara dengan|cukup untuk menghancurkan)\\b"
+   ]
+  },
+  {
+   "id": "forbidden-record",
+   "name": "Forbidden / Primary Record",
+   "mode": "story",
+   "shape": "Open directly with a real logbook line, black-box quote, or archival transcript.",
+   "example": "Catatan kotak hitam terakhir hanya merekam empat kata sebelum sambungan terputus.",
+   "fails_when": "Never fabricate a quote or log line.",
+   "match": [
+    "\\b(black box|logbook|court transcript|diary|expedition log|classified|declassified)\\b",
+    "\\b(kotak hitam|buku harian|arsip|transkrip|rekaman suara|catatan ekspedisi|deklarasi|surat terakhir)\\b"
+   ]
+  }
+ ]
+}
