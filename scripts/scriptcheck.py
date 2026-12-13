@@ -35,7 +35,14 @@ tapi telah tentang tetapi tiga tidak tujuh untuk waktu yang""".split())
 
 BAD = re.compile(r"[0-9;()\[\]—–\"“”]|--|(?<=\w)-(?=\s)|(?<=\s)-(?=\w)")
 MID_TURN = re.compile(r"\b(but|yet|until|then|however|tapi|tetapi|namun|padahal|ternyata|sampai|hingga|lalu|kemudian|justru)\b", re.I)
-REHOOK_TURN = re.compile(r"\b(but|yet|however|although|except|turns out|instead|tapi|tetapi|namun|padahal|ternyata|meskipun|walau|walaupun|justru|masalahnya)\b", re.I)
+REHOOK_TURN = re.compile(r"\b(but|yet|however|although|except|turns out|instead|therefore|tapi|tetapi|namun|padahal|ternyata|meskipun|walau|walaupun|justru|masalahnya|oleh karena itu)\b", re.I)
+FLAT_CONNECTORS = re.compile(r"\b(lalu|kemudian|and then)\b", re.I)
+STIFF_ARTICLE = re.compile(
+    r"\b(merupakan|hal tersebut|oleh sebab itu|selain itu|pada dasarnya|dapat disimpulkan|"
+    r"secara signifikan|berdampak pada|dalam konteks ini|perlu diketahui bahwa|"
+    r"furthermore|moreover|additionally|consequently|in conclusion|it is (?:important|worth) noting|in summary)\b",
+    re.I,
+)
 WHEN_WHERE_OPEN = re.compile(
     r"^\s*(kemarin|minggu lalu|bulan lalu|tahun lalu|suatu hari|pada suatu hari|waktu itu|dulu|"
     r"yesterday|last (?:week|month|year)|one day|a few (?:days|weeks) ago)\b"
@@ -59,6 +66,7 @@ def check(text, names=(), sources=(), lo=750, hi=1300, hook_min=60, mode="story"
         errors.append(f"length {total} words; target {lo}-{hi} (about {max(1, lo // 150)}-{max(1, hi // 150)} minutes)")
     names = set(names)
     seen = {}
+    stiff, stiff_count = [], 0
     for i, p in enumerate(paras):
         n = len(p.split())
         if not 25 <= n <= 80:
@@ -76,6 +84,13 @@ def check(text, names=(), sources=(), lo=750, hi=1300, hook_min=60, mode="story"
             if base not in names and base.lower() not in COMMON:
                 warns.append(f"paragraph {i}: '{base}' is capitalised but not in names")
             seen.setdefault(base.lower().rstrip("aeh"), set()).add(base)
+        for m in STIFF_ARTICLE.finditer(p):
+            stiff_count += 1
+            phr = m.group(0).lower()
+            if phr not in stiff:
+                stiff.append(phr)
+    if stiff_count >= 2:
+        warns.append(f"stiff article phrasing ({', '.join(stiff[:4])}) - rewrite like spoken conversation with human reactions (see references/voice-and-humor.md)")
     for k, forms in seen.items():
         if len(forms) > 1:
             warns.append(f"spelled more than one way: {', '.join(sorted(forms))}")
@@ -98,6 +113,11 @@ def check(text, names=(), sources=(), lo=750, hi=1300, hook_min=60, mode="story"
             rehooks = sum(1 for p in paras[1:-1] if "?" in p or REHOOK_TURN.search(p))
             if rehooks < 2:
                 warns.append("flat arc (kora-kora) - add rollercoaster rehooking turns ('tapi', 'namun', 'ternyata', 'but', 'turns out') between beats")
+        if len(paras) >= 4:
+            flat_hits = sum(len(FLAT_CONNECTORS.findall(p)) for p in paras[1:])
+            rehook_hits = sum(len(REHOOK_TURN.findall(p)) for p in paras[1:])
+            if flat_hits >= 3 and flat_hits > rehook_hits:
+                warns.append("linear connector chain - replace repeated 'lalu'/'kemudian'/'and then' with 3C Conflict Bridge turns ('tapi', 'oleh karena itu', 'ternyata', 'but', 'therefore')")
     if require_sources and not sources:
         warns.append("no sources listed (pass --no-sources for original fiction)")
     return {"words": total, "paragraphs": len(paras), "errors": errors, "warnings": warns}

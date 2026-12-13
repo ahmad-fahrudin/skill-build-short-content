@@ -1,10 +1,63 @@
-# Modern Storytelling Playbook (5 Retention Rules)
+# Modern & Authority Storytelling Playbook
 
-Adapted from the 5-part *Modern Storytelling* framework (Nazhifuu — *"Kasih aku 9 menit, aku bantu storytelling kamu lebih menarik sampai 159%!"*) and harmonized with `yt-storytelling`'s `voice.md` zero-clickbait standard.
+Adapted from Nazhifuu's two complementary frameworks — the 5-part *Modern Storytelling* retention rules (*"Kasih aku 9 menit..."*) and the 6-step *2026 Authority Storytelling* system (*"Cara Kamu Jadi Ahli Storytelling di 2026"*, `gZYVS780Tgk`) — harmonized with `yt-storytelling`'s `voice.md` zero-clickbait standard.
 
-Use this framework as the **backbone for `creator_story`** (educational, personal branding, business, Shorts/Reels, and talking-head YouTube essays) and as a **retention lens across all other genres** (`dark_doc`, `horror_mystery`, `history_myth`, `fiction_philosophy`).
+Use this framework as the **backbone for `creator_story`** (educational, personal branding, business, Shorts/Reels, and talking-head YouTube essays) and as a **retention & clarity lens across all other genres** (`dark_doc`, `horror_mystery`, `history_myth`, `fiction_philosophy`).
 
 ---
+
+## Part I: The 6-Step Authority Storytelling Workflow (2026)
+
+Views alone are vanity metrics; structured, authentic storytelling builds **Authority** and **Trust**.
+
+### Step 1. The One Sentence Authority (`Message Statement`)
+Before drafting a single scene or hook, lock **one clear sentence** stating what the video delivers and why the audience should care. If your core message is blurry, viewers skip.
+
+Use one of two framing formulas:
+- **Problem → Solution**: Name the specific friction and the concrete fix.
+- **Before → After**: Contrast the starting point (*before*) with the transformation achieved (*after*) — e.g., *"Instead of generic content tips, here is how building content paid for my entire living."*
+
+### Step 2. The Spiral Writing System (Raw Brain-Dump First)
+Creators freeze or produce stiff, AI-sounding scripts when they demand perfection on draft one.
+- **10-Minute Unedited Dump**: Pour everything in your head onto paper or notes without fixing grammar, spelling, or deleting lines yet.
+- **Keep the Human Grain**: Raw brain-dumps preserve lived details, contradictions, and authentic phrasing that distinguish your story from generic AI copy-paste. Only structure and polish *after* the raw story is on the page.
+
+### Step 3. The 3C Conflict Bridge (`Context → Conflict → Conclusion`)
+A story without conflict is flat and predictable. Shape raw notes into **3C**:
+1. **Context**: Ground the starting situation or goal so the audience understands the baseline.
+2. **Conflict**: Introduce the real struggle, failure, or unexpected obstacle in the middle (e.g., *100+ hours learning to edit, uploading, and getting zero views*).
+3. **Conclusion**: Show the decisive pivot and the earned outcome/momentum.
+
+**Connector Upgrade (Kill Flat Linear Transitions)**:
+Avoid chaining beats with predictable chronological connectors (`lalu`, `kemudian`, `dan` / `and then`), which signal *"nothing surprising happens next"*. Upgrade to causal and expectation-breaking connectors (paired with **Rollercoaster Rehooking** below):
+
+| Avoid (Flat Linear) | Use Instead (3C Tension / Causal) |
+|---|---|
+| `lalu` / `kemudian` / `dan akhirnya` | `tapi` / `namun` / `ternyata` (reversal) |
+| `and then` / `next` | `oleh karena itu` / `therefore` (causal consequence) |
+| `habis itu` | `ini yang sebenarnya terjadi` / `what actually happened` |
+
+### Step 4. The Human Intonation Filter (Delivery & Anti-Robot Pacing)
+Even modern AI voices vary intonation; flat human delivery turns a strong script into a robot read.
+- **Modulate 3 Levers**: Vary **pitch**, **speed** (slow down on heavy/important truths; speed up on high-energy/exciting turns), and **volume**.
+- **Optional Talking-Head Cues**: Mark beats with `[DELIVERY: slow/emphasize]`, `[DELIVERY: faster/build]`, or `[DELIVERY: lower/serious]` outside the spoken paragraph.
+- **The Voice Memo Self-Test**: Before filming or publishing, record the script on a phone voice recorder and listen back. **If you feel bored listening to your own delivery, your audience definitely will.**
+
+### Step 5. The "Edit to Kill" Method (Respect Viewer Time)
+Attention spans are shorter than ever; respecting the viewer's time is non-negotiable:
+- **Zero Fluff Opening**: Open immediately with **The 3-Second Rule** + **What-Why Combo** (Part II below), never channel greetings or rambling intros.
+- **The Deletion Litmus Test**: During editing, ask of every paragraph or tangent:
+  > *"Kalau bagian ini aku hapus, ceritanya bakal tetap nyambung atau enggak?"* ("If I cut this part, does the story still connect?")
+  > **If YES → DELETE IT.** Short and dense beats long and meandering (*muter-muter*).
+
+### Step 6. The Value Documentation Principle (Trust Over Perfection)
+Views do not convert into opportunities or income; **trust** does. Audiences trust real humans, not curated perfection.
+- **Document in Public**: Show your real failures, imperfections, learning curve, and **problems you are actively facing right now** rather than pretending to be an untouchable expert.
+- **Creator Role**: Pair vulnerability with **Hero vs "Villain"** framing so the audience sees themselves in the struggle and trusts your guidance.
+
+---
+
+## Part II: The 5 Retention Rules
 
 ## 1. The 3-Second Rule (Stop the Scroll)
 
@@ -85,10 +138,14 @@ End with **one crisp, quotable closing sentence** (*satu kalimat pemungkas*) tha
 
 ---
 
-## Quick Pre-Script Checklist
+## Quick Pre-Script & Revision Checklist
 
-- [ ] **0–3 s**: Verbal hook + unexpected `[ON SCREEN: ...]` visual, zero greeting.
+- [ ] **Authority Statement**: Locked **1-sentence `Message Statement`** (*Problem → Solution* or *Before → After*).
+- [ ] **Raw Authenticity**: Used **Spiral Writing** brain-dump / lived specifics (not generic AI filler).
+- [ ] **0–3 s**: Verbal hook + unexpected `[ON SCREEN: ...]` visual, zero greeting (**3-Second Rule**).
 - [ ] **Setup**: Opened with **What + Why** (not mundane *When & Where*).
-- [ ] **Body**: At least 2 **Rollercoaster rehooks** (`tapi` / `ternyata` / `namun` / `but` / `turns out`), not a flat *kora-kora*.
-- [ ] **Conflict**: **Hero** (audience/protagonist) vs named **Villain** (obstacle), with creator as **Guide**.
+- [ ] **3C & Rollercoaster**: Clear **Context → Conflict → Conclusion** bridge with ≥ 2 **rehooks** (`tapi` / `ternyata` / `oleh karena itu` / `but` / `turns out` / `therefore`), avoiding flat `lalu`/`kemudian`/`and then` chains.
+- [ ] **Conflict & Trust**: **Hero** (audience/protagonist) vs named **Villain** (obstacle), with creator as **Guide** and honest **Value Documentation** (real failures/process where relevant).
+- [ ] **Edit to Kill**: Cut every line where removing it leaves the story still connected.
+- [ ] **Delivery**: Checked vocal pacing (`[DELIVERY: ...]` cues) and passed the **Voice Memo Self-Test**.
 - [ ] **Close**: Single **Easy-to-Share** takeaway sentence worth screenshotting or repeating over coffee.

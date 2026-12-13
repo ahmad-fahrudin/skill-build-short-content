@@ -8,11 +8,15 @@ Describe one specific person watching this video (when they watch, what they car
 
 ## How I Actually Sound
 
-Paste 2-3 transcripts of real videos or describe exact rhythm, sentence length, and language mix.
+Paste 2-3 transcripts of real videos or describe exact rhythm, sentence length, casual particles (`aku`/`gw`/`saya`, `nggak`/`tidak`), and language mix.
+
+## Character & Humor Style
+
+Describe your personality and comedy boundaries (e.g., dry deadpan irony, relatable self-deprecation, everyday analogies, Rule of Three, and genres where humor stays restrained).
 
 ## Words That Aren't Mine
 
-List banned intros, hype adjectives, and clichés.
+List banned intros, stiff article/essay words (`merupakan`, `hal tersebut`, `furthermore`), hype adjectives, and clichés.
 
 ## Words & Habits That Are Mine
 

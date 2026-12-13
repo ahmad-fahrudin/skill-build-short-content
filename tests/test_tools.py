@@ -193,6 +193,31 @@ class ScriptCheck(unittest.TestCase):
         self.assertIn("When & Where", joined)
         self.assertIn("flat arc (kora-kora)", joined)
 
+    def test_warns_flat_linear_connectors_and_accepts_3c_connectors(self):
+        hook = "Tiga menit sebelum bendungan itu jebol, ruang kendali justru mencatat tekanan air turun drastis. " + self.PARA_ID
+        flat_b1 = "Lalu petugas berjalan ke panel utama untuk melihat catatan harian yang masih kosong tanpa ada perubahan berarti sama sekali pada malam itu."
+        flat_b2 = "Kemudian mereka memanggil teknisi jaga yang sedang beristirahat di pos utara sambil membawa senter kecil untuk memeriksa saluran air di bawah gedung."
+        flat_b3 = "Lalu semua orang kembali ke ruang kendali untuk menunggu laporan pagi tanpa mengetahui bahwa katup pembuangan sudah retak sejak lama sekali."
+        r_flat = scriptcheck.check("\n\n".join([hook, flat_b1, flat_b2, flat_b3]), names=[], sources=[], lo=100, hi=500, mode="story", require_sources=False)
+        self.assertIn("linear connector chain", "\n".join(r_flat["warnings"]))
+
+        bridge_b1 = "Tapi petugas justru menemukan catatan harian yang hilang dari meja kendali utama. " + self.PARA_ID
+        bridge_b2 = "Oleh karena itu mereka langsung memanggil teknisi jaga untuk memeriksa katup pembuangan utama. " + self.PARA_ID
+        bridge_b3 = "Ternyata katup pembuangan sudah retak sejak lama dan tidak pernah dilaporkan dalam inspeksi bulanan. " + self.PARA_ID
+        r_3c = scriptcheck.check("\n\n".join([hook, bridge_b1, bridge_b2, bridge_b3]), names=[], sources=[], lo=100, hi=500, mode="story", require_sources=False)
+        self.assertEqual(r_3c["errors"], [])
+        self.assertEqual(r_3c["warnings"], [])
+
+    def test_warns_stiff_article_phrasing(self):
+        hook = "Tiga menit sebelum bendungan itu jebol, ruang kendali justru mencatat tekanan air turun drastis. " + self.PARA_ID
+        stiff_b1 = "Kebocoran tersebut merupakan kegagalan teknis yang berdampak pada seluruh sistem kendali utama di ruang mesin malam itu."
+        stiff_b2 = "Selain itu, hal tersebut terjadi karena tim pemeliharaan tidak memeriksa katup utama selama enam bulan berturut turut."
+        stiff_b3 = "Tapi petugas akhirnya menemukan catatan cadangan yang menyelamatkan warga desa di sekitar lembah sungai sebelum air meluap."
+        r = scriptcheck.check("\n\n".join([hook, stiff_b1, stiff_b2, stiff_b3]), names=[], sources=[], lo=100, hi=500, mode="story", require_sources=False)
+        joined = "\n".join(r["warnings"])
+        self.assertIn("stiff article phrasing", joined)
+        self.assertIn("merupakan", joined)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,9 +4,11 @@
 - **Bahasa**: Indonesia / English
 - **Format & Estimasi Durasi**: `short` / `mini` / `deep` (~X menit, ~Y kata @ 150 wpm)
 - **Mode Produksi**: Talking-head (kamera sendiri) / Faceless (`create-video-content`)
-- **Story Framing (Modern Storytelling)**:
+- **Message Statement (One Sentence Authority)**: 1 kalimat inti (*Problem → Solution* atau *Before → After*) — apa isi video ini dan kenapa audiens harus peduli.
+- **Story Framing (Modern & Authority Storytelling)**:
   - **Hero vs Villain**: Siapa Hero (audiens/tokoh) vs apa "Villain" (hambatan/konflik utama), dan peran Creator sebagai Guide (khusus `creator_story`).
   - **What-Why Stakes**: Apa yang terjadi + kenapa penonton harus peduli sekarang (bukan pembuka *Kapan & Di Mana*).
+  - **Value Documentation (Opsional `creator_story`)**: Kegagalan nyata, ketidaksempurnaan, atau proses belajar aktif yang ditunjukkan secara jujur untuk membangun *trust*.
 
 ---
 
@@ -36,17 +38,19 @@
 
 ### Babak 1 — The 3-Second Rule & What-Why Combo (00:00)
 
-Paragraf pembuka 30–75 kata tanpa angka digit, dash panjang, tanda kurung, atau titik koma agar mulus dibaca di depan kamera maupun TTS. Rebut perhatian dalam 3 detik pertama, lalu langsung kunci dengan **What & Why** (hindari pembuka datar *Kapan & Di Mana*).
+Paragraf pembuka 30–75 kata tanpa angka digit, dash panjang, tanda kurung, atau titik koma agar mulus dibaca di depan kamera maupun TTS. Tulis seperti ngobrol langsung dengan satu orang—variasikan kalimat pendek 2–5 kata untuk *punch* dan langsung kunci dengan **What & Why** (hindari gaya artikel kaku maupun pembuka *Kapan & Di Mana*).
 
 `[ON SCREEN: Visual pembuka yang unik/kontras untuk menghentikan scroll dalam 3 detik pertama]`
+`[DELIVERY: Tempo tegas, jeda setengah detik setelah klaim pembuka (opsional talking-head)]`
 
 ---
 
-### Babak 2 — Eskalasi & Rollercoaster Rehooking
+### Babak 2 — 3C Conflict Bridge & Rollercoaster Rehooking
 
-Paragraf berikutnya... Setiap satu poin atau konflik kecil selesai, segera lempar *rehook* baru (`tapi`, `namun`, `ternyata`, `but`, `turns out`) agar grafik ketegangan menyerupai *rollercoaster*, bukan *kora-kora*.
+Paragraf berikutnya... Bangun jembatan **Context → Conflict → Conclusion** dan setiap satu poin atau konflik kecil selesai, segera lempar *rehook* baru (`tapi`, `namun`, `ternyata`, `oleh karena itu`, `but`, `turns out`, `therefore`) agar grafik ketegangan menyerupai *rollercoaster*, bukan rantai linear datar `lalu` / `dan` / *kora-kora*.
 
 `[ON SCREEN: ...]`
+`[DELIVERY: Naikkan tempo pada eskalasi, pelankan pada titik konflik utama]`
 
 ---
 
@@ -89,3 +93,11 @@ Paragraf berikutnya... [pause 0.6]
   - ...
 - **Catatan Kehati-hatian**:
   - Klaim/bagian yang masih diperdebatkan atau tradisi lisan dicatat jelas di sini.
+
+---
+
+## 6. Cek Pra-Rekam (*Anti-Artikel*, *Edit-to-Kill* & *Voice Memo Self-Test*)
+
+- [ ] **Anti-Artikel & Humor Natural**: Terdengar seperti manusia berkarakter yang sedang bercerita (bebas diksi kaku seperti `merupakan`, `hal tersebut`, `selain itu`, `furthermore`), ritme kalimat bervariasi, dan punya momen *wit*/humor yang pas dengan genre.
+- [ ] **Edit to Kill**: Untuk setiap bagian naskah, uji: *"Kalau bagian ini dihapus, apakah ceritanya tetap nyambung?"* Jika ya, potong.
+- [ ] **Voice Memo Self-Test (Talking-Head)**: Rekam draf sekali di voice note HP dan dengarkan ulang — variasi naik-turun volume, tempo, dan jeda agar tidak terdengar datar seperti robot.

@@ -4,11 +4,13 @@ description: >-
   Bilingual (Indonesian & English) YouTube storytelling pre-production, scriptwriting,
   and growth workflow. Auto-adapts across Dark Science/Engineering Docs (Depth Theory /
   Lemmino), Horror/Mystery/True Crime, History/Biography/Mythology, Original Fiction/
-  Philosophy, and Modern Creator/Educational Storytelling (`creator_story`). Covers
-  primary-source research & independent fact-checking, 5-hook scoring, Modern Storytelling
-  retention mechanics (3-Second Rule, What-Why Combo, Rollercoaster rehooking, Hero vs
-  Villain, Easy-to-Share Ending), teleprompter-ready .md script generation (for talking-head
-  recording or create-video-content faceless AI production), title/thumbnail packaging, plus
+  Philosophy, and Modern & Authority Creator Storytelling (`creator_story`). Covers
+  primary-source research & independent fact-checking, 5-hook scoring, Authority & Modern
+  Storytelling mechanics (One Sentence Authority Message Statement, Spiral Writing intake,
+  3C Conflict Bridge, Human Intonation Filter, Edit-to-Kill, Value Documentation, 3-Second
+  Rule, What-Why Combo, Rollercoaster rehooking, Hero vs Villain, Easy-to-Share Ending),
+  teleprompter-ready .md script generation (for talking-head recording or
+  create-video-content faceless AI production), title/thumbnail packaging, plus
   post-record/post-publish tools (dead-air cut lists, chapters, Shorts extraction, SEO,
   retention diagnostics, channel audit). Use when the user asks to research, outline, write,
   hook-test, package, or optimize a storytelling YouTube video or script.
@@ -22,7 +24,7 @@ A unified, bilingual (Indonesian & English) storytelling workflow adapted for An
 
 ## Core Principles
 
-1. **Voice First (`voice.md`)**: Always read `$SKILL_DIR/voice.md` before writing a single line. Words that do not sound like the creator fail on camera and in voiceovers.
+1. **Voice First (`voice.md` & [references/voice-and-humor.md](references/voice-and-humor.md))**: Always read `$SKILL_DIR/voice.md` before writing a single line. Write like a sharp, charismatic human talking over coffee—never like a stiff blog article, Wikipedia entry, or translated essay. Calibrate character and natural humor to the genre.
 2. **Zero Fabrication**: Never invent numbers, dates, studies, quotes, or sources. If a factual story needs a figure you do not have, search/verify it or leave it out.
 3. **Auto-Genre Intelligence**: Automatically classify the user's topic into the right narrative playbook in [references/genre-playbooks.md](references/genre-playbooks.md) (`dark_doc`, `horror_mystery`, `history_myth`, `fiction_philosophy`, or `creator_story`) and apply the 5 retention mechanics in [references/modern-storytelling.md](references/modern-storytelling.md). State which genre you chose and why in 1 line.
 4. **Deliverable First**: Output a clean, copy-ready **`.md` script file** using [templates/script-output.md](templates/script-output.md) — formatted for **talking-head recording** (readable aloud, one breath per paragraph, `[ON SCREEN: ...]` visual directions) AND including a ready-to-copy `script.txt` block compatible with `create-video-content` if the user wants full AI research/faceless visuals.
@@ -34,6 +36,8 @@ If the user only gave a topic/idea, confirm or infer cleanly:
 - **Language**: Indonesian, English, or requested language.
 - **Genre Auto-Pick**: Select `dark_doc` / `horror_mystery` / `history_myth` / `fiction_philosophy` / `creator_story` per [references/genre-playbooks.md](references/genre-playbooks.md) and state which one you chose and why in 1 line.
 - **Target Format**: `short` (~45–60 s, 100–240 words), `mini` (~5–8 min, 750–1,300 words), or `deep` (~10–20+ min, 1,500–3,500 words).
+- **One Sentence Authority (`Message Statement`)**: Lock 1 clear sentence defining what the video delivers and why viewers should care (`Problem -> Solution` or `Before -> After`) before drafting.
+- **Spiral Writing Intake (Optional)**: If the creator gives an unedited brain-dump or raw voice note, preserve their authentic lived details and personal voice while shaping the structure rather than flattening it into generic AI prose.
 
 ### 2. Research & Primary Source Gate
 Follow [references/research-and-factcheck.md](references/research-and-factcheck.md):
@@ -56,12 +60,13 @@ Keep the **top 2**, and pick the one that makes the sharpest, most accurate prom
 ### 4. Write & Lint the Spoken Script
 Write the narration paragraph by paragraph:
 - **30–75 words per paragraph**: one breath for talking-head delivery, one clean beat for TTS/teleprompter.
-- **Written for the ear**: short-to-medium sentences; spell out numbers as words (`lima puluh meter`, `twenty-four hours`) in spoken lines; avoid em-dashes, brackets, semicolons, or double quotes inside spoken text so teleprompters, voice models, and captions never trip.
-- **Visual Direction**: attach `[ON SCREEN: ...]` after each paragraph describing what the viewer sees (real footage, `anim2d` diagram, archival document, or presenter beat).
+- **Written for the ear (Anti-Artikel & Human Character)**: Follow [references/voice-and-humor.md](references/voice-and-humor.md). Mix medium sentences with crisp 2–6 word punches (`"Nol besar."`, `"Serius."`, `"Literally zero."`) so rhythm never feels robotic. Never use stiff article glue (`merupakan`, `hal tersebut`, `oleh sebab itu`, `selain itu`, `furthermore`, `moreover`, `in conclusion`). Inject real personality, spoken reaction bridges (`jujur`, `masalahnya`, `lucunya`, `turns out`), and genre-calibrated wit (self-deprecation, Rule of Three, dry irony, vivid everyday analogies—restrained understatement in `dark_doc`/`horror_mystery`). Spell out numbers as words (`lima puluh meter`, `twenty-four hours`) and avoid em-dashes, brackets, semicolons, or double quotes inside spoken text so teleprompters, voice models, and captions never trip.
+- **Visual & Delivery Direction**: attach `[ON SCREEN: ...]` after each paragraph describing what the viewer sees (real footage, `anim2d` diagram, archival document, or presenter beat), plus optional `[DELIVERY: ...]` vocal pacing cues (*Human Intonation Filter*: slow down for stakes, speed up for momentum) for talking-head recording—kept outside spoken text.
 - **Narrative Spine** (follow [references/modern-storytelling.md](references/modern-storytelling.md)):
   - **0–3 s (The 3-Second Rule) + What-Why Combo**: Open immediately with a scroll-stopping hook (question, contrarian statement, specific number, earned superlative, or unexpected `[ON SCREEN: ...]` visual) + **What & Why** (what happens and why it matters to the viewer). Never open with `"Halo guys"`, subscribe begging, or boring *When & Where* setups (*"Kemarin aku di kantor..."*).
-  - **Rollercoaster Arc (Rehooking, Not *Kora-Kora*)**: Never write a single rise-and-fall arc. Add a **rehook / pivot turn** (`tapi`, `namun`, `ternyata`, `meskipun`, `but`, `turns out`) every 1–2 beats so each resolved point opens the next question, including a sharp **~45% Midpoint Turn**.
-  - **Hero vs "Villain"**: Anchor the tension against a clear obstacle ("Villain"). For `creator_story`, frame **Audience = Hero**, **Obstacle = Villain** (*rasa malas*, *perfeksionis*, broken habit), and **Creator = Guide** giving tools to win.
+  - **3C Conflict Bridge & Rollercoaster Arc (Rehooking, Not *Kora-Kora*)**: Structure beats via **Context → Conflict → Conclusion** and never write a single rise-and-fall arc. Replace flat linear connectors (`lalu`, `kemudian`, `and then`) with causal/reversal **rehook turns** (`tapi`, `namun`, `ternyata`, `oleh karena itu`, `but`, `turns out`, `therefore`) every 1–2 beats, including a sharp **~45% Midpoint Turn**.
+  - **Hero vs "Villain" & Value Documentation**: Anchor the tension against a clear obstacle ("Villain"). For `creator_story`, frame **Audience = Hero**, **Obstacle = Villain** (*rasa malas*, *perfeksionis*, broken habit), and **Creator = Guide** sharing authentic failures and active struggles (**Value Documentation**) to build real trust.
+  - **Edit-to-Kill & Anti-Artikel Polish**: Before linting, test every beat with *"If I cut this, does the story still connect?"* (delete fluff) and read aloud to ensure natural human cadence, personality, and earned humor.
   - **Climax & Easy-to-Share Ending**: Explicitly pay off the opening promise, then close on **one crisp, screenshot-worthy takeaway sentence** viewers can repost or retell to a friend over coffee (no multi-point recap or drawn-out outro).
 
 Validate with `scriptcheck.py` before delivering:
@@ -84,7 +89,8 @@ Keep the **top 3** titles (checking that the core subject survives the ~40-char 
 
 ### 6. Deliver the Final `.md` Script
 Write the final output to a `.md` file in the user's project directory using [templates/script-output.md](templates/script-output.md):
-- Includes Packaging (top 3 titles + thumbnail plan), Top 2 Hooks + scores, Full Spoken Script + `[ON SCREEN: ...]` cues, an optional collapsed/ready **`create-video-content` `script.txt` export** (with `[pause X]` / `[mood ...]` tags), and Verified Sources.
+- Includes Packaging (top 3 titles + thumbnail plan), Top 2 Hooks + scores, Full Spoken Script + `[ON SCREEN: ...]` / optional `[DELIVERY: ...]` cues, an optional collapsed/ready **`create-video-content` `script.txt` export** (with `[pause X]` / `[mood ...]` tags), and Verified Sources.
+- For talking-head recording, remind the creator to run the **Voice Memo Self-Test** (record & listen back once for flat delivery) before filming.
 - End by asking: **ready to record / pass to `create-video-content`, or want another pass?**
 
 ## Post-Record & Post-Publish Toolkit
