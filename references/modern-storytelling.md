@@ -10,6 +10,19 @@ Use this framework as the **backbone for `creator_story`** (educational, persona
 
 Views alone are vanity metrics; structured, authentic storytelling builds **Authority** and **Trust**.
 
+### Step 0. Audience Centric Zero-to-Hero Map (`creator_story` Pre-Ideation)
+Before locking a title or message statement in `creator_story` (adapted from Akademi Creator's *Audience Centric* 5-question framework), ground the topic in **who moves from Zero to Hero**, not what the creator randomly feels like making:
+
+1. **Siapa** *(Demographics & Context)*: Age, background, skill level — determines your vocabulary, analogies, and tone (e.g., *non-IT beginners trying AI & coding*).
+2. **Kenapa** *(Zero State — Pain Points)*: Name the concrete negative frustrations they feel right now (e.g., *merasa gaptek, bingung mulai dari mana, takut ketinggalan zaman*).
+3. **Mau Apa** *(Hero State — Goal)*: The tangible outcome they want (e.g., *bisa bangun tool sederhana / dapat side-income*).
+4. **Biar Apa** *(Deeper Emotional Motivation)*: Why they truly want that goal (e.g., *biar nggak tergantung gaji kantor, lebih pede di kerjaan, punya waktu lebih*). **Use this to unlock fresh title & hook angles.**
+5. **Problemnya Apa** *(Knowledge/Execution Gaps)*: The specific blockers keeping them stuck between Zero and Hero (e.g., *terlalu banyak tutorial teori, nggak punya mentor, takut error*).
+
+**Connecting to Step 1 & Step 5 (`title.py`)**:
+- Feed **Kenapa (Zero) + Problem** → **Mau Apa (Hero)** directly into your **One Sentence Authority (`Message Statement`)**.
+- When drafting the **10 candidate titles** in Step 5 for `creator_story`, generate them by pairing **Problem** angles (solving a specific blocker) and **Biar Apa** angles (speaking to the deeper emotional payoff), then lint all 10 with `title.py`.
+
 ### Step 1. The One Sentence Authority (`Message Statement`)
 Before drafting a single scene or hook, lock **one clear sentence** stating what the video delivers and why the audience should care. If your core message is blurry, viewers skip.
 
@@ -101,7 +114,8 @@ A weak story is shaped like a ***kora-kora* (pendulum ride)**: one slow climb, o
   - **Indonesian**: `tapi`, `namun`, `meskipun`, `ternyata`, `padahal`, `justru`, `masalahnya`
   - **English**: `but`, `however`, `yet`, `turns out`, `except`, `until`
 - **Template**: *"Setelah aku berhasil beresin masalah A, aku kira semuanya aman. Tapi ternyata muncul masalah B yang jauh lebih berbahaya."*
-- Aim for a **rehook beat every 1–2 paragraphs** (60–120 words) in `creator_story` and `mini`/`deep` scripts, not just a single midpoint turn.
+- **Aim for a rehook beat every 1–2 paragraphs** (60–120 words) in `creator_story` and `mini`/`deep` scripts, not just a single midpoint turn.
+- **Educational / Framework Shorts (`45–60 s`, 100–240 words)**: When teaching a tip or framework in a Short, never turn it into a flat list (*"Pertama... Kedua... Ketiga..."*). Structure it in **3–4 crisp paragraphs**: **(1) 0–3 s Hook + What-Why** → **(2) Conflict / Common Mistake (why people fail)** → **(3) Turn (`tapi`/`ternyata`) + Concrete Fix** → **(4) Payoff + Easy-to-Share Ending**.
 
 ---
 
@@ -140,6 +154,7 @@ End with **one crisp, quotable closing sentence** (*satu kalimat pemungkas*) tha
 
 ## Quick Pre-Script & Revision Checklist
 
+- [ ] **Audience Centric (`creator_story`)**: Mapped **Siapa**, **Kenapa (Zero)**, **Mau Apa (Hero)**, **Biar Apa (Angle)**, and **Problem** before locking the title.
 - [ ] **Authority Statement**: Locked **1-sentence `Message Statement`** (*Problem → Solution* or *Before → After*).
 - [ ] **Raw Authenticity**: Used **Spiral Writing** brain-dump / lived specifics (not generic AI filler).
 - [ ] **0–3 s**: Verbal hook + unexpected `[ON SCREEN: ...]` visual, zero greeting (**3-Second Rule**).

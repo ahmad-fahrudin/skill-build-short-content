@@ -5,6 +5,7 @@
 - **Format & Estimasi Durasi**: `short` / `mini` / `deep` (~X menit, ~Y kata @ 150 wpm)
 - **Mode Produksi**: Talking-head (kamera sendiri) / Faceless (`create-video-content`)
 - **Message Statement (One Sentence Authority)**: 1 kalimat inti (*Problem → Solution* atau *Before → After*) — apa isi video ini dan kenapa audiens harus peduli.
+- **Audience Centric Zero→Hero (Khusus `creator_story`, Opsional)**: Siapa (`...`) | Kenapa/Zero (`...`) → Mau Apa/Hero (`...`) | Biar Apa (`...`) | Problem (`...`).
 - **Story Framing (Modern & Authority Storytelling)**:
   - **Hero vs Villain**: Siapa Hero (audiens/tokoh) vs apa "Villain" (hambatan/konflik utama), dan peran Creator sebagai Guide (khusus `creator_story`).
   - **What-Why Stakes**: Apa yang terjadi + kenapa penonton harus peduli sekarang (bukan pembuka *Kapan & Di Mana*).

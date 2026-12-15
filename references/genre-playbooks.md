@@ -46,9 +46,10 @@ Automatically match the user's topic to one of the five archetypes below. State 
 4. **Climax**: The decisive choice or moment of stillness.
 5. **Final Line**: One resonant sentence that lingers after the video ends.
 
-### E. `creator_story` — Modern & Authority Storytelling (6-Step + 5-Retention Engine)
+### E. `creator_story` — Modern & Authority Storytelling (Audience Centric + 6-Step + 5-Retention Engine)
 Full rules in [references/modern-storytelling.md](modern-storytelling.md):
-1. **One Sentence Authority (`Message Statement`)**: Lock 1 clear sentence (*Problem → Solution* or *Before → After*) before scripting; accept raw **Spiral Writing** brain-dumps to keep voice authentic.
+0. **Audience Centric Zero-to-Hero Map (Pre-Ideation)**: Define **Siapa** (tone/vocabulary), **Kenapa** (negative Zero pain points), **Mau Apa** (Hero goal), **Biar Apa** (deeper motivation for new angles), and **Problem** (blockers). Derive candidate titles from **Problem × Biar Apa** angles.
+1. **One Sentence Authority (`Message Statement`)**: Lock 1 clear sentence (*Problem → Solution* or *Before → After*) from the Audience Centric map before scripting; accept raw **Spiral Writing** brain-dumps to keep voice authentic.
 2. **0–3 s The 3-Second Rule**: Stop the scroll (*"Ini apaan nih?"*) with a direct question, contrarian claim, specific number, earned superlative, or weird/unexpected `[ON SCREEN: ...]` visual. Zero greetings.
 3. **Setup — The What-Why Combo**: Open with **What happens + Why it matters to the viewer**—never mundane *When & Where* (*"Kemarin aku di kantor..."*).
 4. **Body — 3C Conflict Bridge & Rollercoaster Arc**: Structure beats as **Context → Conflict → Conclusion** and avoid a flat *kora-kora* single arc. Replace linear `lalu`/`dan`/`and then` chains with tension/causal connectors (`tapi`, `ternyata`, `oleh karena itu`, `but`, `turns out`, `therefore`).

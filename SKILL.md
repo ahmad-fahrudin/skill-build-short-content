@@ -35,6 +35,7 @@ A unified, bilingual (Indonesian & English) storytelling workflow adapted for An
 If the user only gave a topic/idea, confirm or infer cleanly:
 - **Language**: Indonesian, English, or requested language.
 - **Genre Auto-Pick**: Select `dark_doc` / `horror_mystery` / `history_myth` / `fiction_philosophy` / `creator_story` per [references/genre-playbooks.md](references/genre-playbooks.md) and state which one you chose and why in 1 line.
+- **Audience Centric Map (`creator_story` only)**: Before drafting, map the 5 Zero-to-Hero questions (**Siapa**, **Kenapa** [Zero pain], **Mau Apa** [Hero goal], **Biar Apa** [emotional angle], **Problem** [blocker]) per [references/modern-storytelling.md](references/modern-storytelling.md).
 - **Target Format**: `short` (~45–60 s, 100–240 words), `mini` (~5–8 min, 750–1,300 words), or `deep` (~10–20+ min, 1,500–3,500 words).
 - **One Sentence Authority (`Message Statement`)**: Lock 1 clear sentence defining what the video delivers and why viewers should care (`Problem -> Solution` or `Before -> After`) before drafting.
 - **Spiral Writing Intake (Optional)**: If the creator gives an unedited brain-dump or raw voice note, preserve their authentic lived details and personal voice while shaping the structure rather than flattening it into generic AI prose.
@@ -79,7 +80,7 @@ python3 $SKILL_DIR/scripts/scriptcheck.py script.json --format mini --mode story
 Fix every error before finalizing. For factual/sourced scripts, run the independent fact-check pass described in [references/research-and-factcheck.md](references/research-and-factcheck.md) (`factcheck.md`).
 
 ### 5. Title & Thumbnail Packaging
-Draft **10 titles** paired with a **<= 3-word thumbnail concept** (different words from the title—no repetition). Lint and rank them:
+Draft **10 titles** paired with a **<= 3-word thumbnail concept** (different words from the title—no repetition). For `creator_story`, derive the 10 candidates by combining **Problem** angles and **Biar Apa** angles from the Audience Centric map. Lint and rank them:
 
 ```bash
 python3 $SKILL_DIR/scripts/title.py titles.txt --thumb "THREE WORDS"
