@@ -39,6 +39,6 @@ Someone curious who clicks because a thumbnail and first sentence made them feel
 
 ## How My Videos Look & Flow
 
-- **Primary workflow**: Script delivered as a clean `.md` file for **on-camera talking-head recording** (teleprompter-friendly paragraphs + `[ON SCREEN: ...]` B-roll/visual cues, ready for editing with `editor-film-pro`), with an optional **`create-video-content` `script.txt` block** for faceless AI voiceover + B-roll/2D schematics (`anim2d`).
+- **Primary workflow**: Script delivered as a clean `.md` file for **on-camera talking-head recording** (teleprompter-friendly paragraphs + `[ON SCREEN: ...]` **2D Illustration + Primary Reference** cues, ready for editing with `editor-film-pro`), with an optional **`create-video-content` `script.txt` block** for faceless AI voiceover + 2D motion illustrations (`2d_anim` / `anim2d`) + verified `reference` cards (zero internet stock video and zero Nano Banana AI images).
 - **Openings**: Drop straight into the scene, paradox, or stake in the first 5–15 seconds. For **news or research topics**, use **Topic-First Direct** (name the subject + core news/finding in sentences 1–2 so viewers immediately know what the video is about—zero cryptic stalling). Zero intro bumper, zero greeting.
 - **Swearing / Tone**: Clean (no gratuitous profanity; tense/dark when the story calls for it, never sensationalized).

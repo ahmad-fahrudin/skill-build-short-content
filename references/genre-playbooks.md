@@ -19,9 +19,9 @@ Automatically match the user's topic to one of the five archetypes below. State 
 ## 2. Act-by-Act Narrative Structures
 
 ### A. `dark_doc` — Scale, Mechanism & Failure
-1. **0–15 s Dramatic Scale / Crisis Hook**: Open *in media res* at the physical extreme or exact moment something failed. Pair with a 2–3 cut high-contrast `montage` + `anim2d` / `hud` per [visual-direction.md](visual-direction.md) (never a calm drone establishing shot).
+1. **0–15 s Dramatic Scale / Crisis Hook**: Open *in media res* at the physical extreme or exact moment something failed. Pair with a sharp `2d_anim` cross-section/crisis animation + `hud` + primary `reference` proof (`stabilo`) per [visual-direction.md](visual-direction.md) (never internet stock B-roll or Nano Banana AI images).
 2. **Baseline (Only What Explains the Failure)**: Why engineers trusted the design—cut routine construction/budget dates that don't drive the failure.
-3. **Escalation (Chain of Small Decisions)**: Layer each variable clearly. Visual cues (`[ON SCREEN: ...]`) alternate between real motion footage and schematic diagrams (`anim2d` cross-sections, depth counters, timelines).
+3. **Escalation (Chain of Small Decisions)**: Layer each variable clearly. Visual cues (`[ON SCREEN: ...]`) alternate between bespoke `2d_anim` cause-and-effect schematics, `reference` primary reports (`capture_ref` + `stabilo`), and `chart`/`counter` data beats.
 4. **~45% Midpoint Turn**: The overlooked flaw, hidden physics, or fatal assumption surfaces.
 5. **Climax & Aftermath**: Moment-by-moment breakdown of the failure/discovery, then what changed afterward.
 6. **Payoff**: Explicitly answer the opening tension in 1–2 crisp sentences.
@@ -35,7 +35,7 @@ Automatically match the user's topic to one of the five archetypes below. State 
 6. **Close**: Leave the viewer with the exact unanswered question or chilling confirmed fact.
 
 ### C. `history_myth` — Human Anchor & Primary Record
-1. **0–15 s Human Anchor or Paradox**: Start with one person facing an impossible choice, or a famous myth overturned by the actual text—backed by archival `capture_ref` + `stabilo` or dramatic torch/ruin `montage` ([visual-direction.md](visual-direction.md)), never a flat portrait slideshow.
+1. **0–15 s Human Anchor or Paradox**: Start with one person facing an impossible choice, or a famous myth overturned by the actual text—backed by archival `capture_ref` + `stabilo` and a `compare` / `2d_anim` timeline ([visual-direction.md](visual-direction.md)), never internet stock footage or Nano Banana illustrations.
 2. **World & Stakes (No Textbook Preamble)**: Briefly establish why that moment mattered without turning into a birth-date/geography summary—cut any research trivia that doesn't drive the conflict.
 3. **Turning Points from the Source**: Follow the sequence in `brief.md`. Flag clearly when stepping outside the primary record (*"Dalam versi yang lebih belakangan..."* / *"Later retellings add..."*).
 4. **~45% Midpoint Turn**: The betrayal, miscalculation, or reversal of fortune.

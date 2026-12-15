@@ -42,8 +42,8 @@
 
 Paragraf pembuka 30–75 kata tanpa angka digit, dash panjang, tanda kurung, atau titik koma agar mulus dibaca di depan kamera maupun TTS. Tulis seperti ngobrol langsung dengan satu orang—variasikan kalimat pendek 2–5 kata untuk *punch* dan langsung kunci dengan **What & Why** (hindari gaya artikel kaku, latar ensiklopedia yang membosankan, maupun pembuka *Kapan & Di Mana*).
 
-`[ON SCREEN — SHOT 1 (0–3 s) | STOP-SCROLL HERO: Wajib lolos Mute-Test! Deskripsikan 2–3 cut montage cepat (0.9–1.5 s/cut) ATAU 1 frame kontras/ekstrem yang langsung memicu rasa penasaran — sebutkan framing, aksi/objek fisik, pencahayaan, dan query/preset seperti fetch_media "...", anim2d, collage, compare, atau presenter behind: true. DILARANG klise seperti "orang ngetik laptop", "drone kota tenang", atau "talking-head statis > 3 s".]`
-`[ON SCREEN — SHOT 2 (3–10 s) | CURIOSITY ESCALATION: Bukti visual atau kontradiksi tajam yang mempertegas taruhan/kejanggalan (mis. jarum meteran merah, sobekan dokumen collage, skema anim2d + hud, atau capture_ref dengan sorotan stabilo kuning).]`
+`[ON SCREEN — SHOT 1 (0–3 s) | STOP-SCROLL HERO: Wajib lolos Mute-Test! DILARANG stock video internet atau gambar Nano Banana. Gunakan Ilustrasi 2D bergerak (`2d_anim` SVG/HTML5 atau `anim2d`), `compare` wipe (*Klaim vs Fakta*), `collage` sobekan kertas (`paper`/`paper_dark`), atau `presenter`/`character` `behind: true` (`wall_dim`). Jelaskan objek 2D/bukti yang terlihat dan gerakannya agar penonton langsung paham & penasaran.]`
+`[ON SCREEN — SHOT 2 (3–10 s) | CREDIBLE PROOF & CLARITY: Bukti sumber primer (`reference` screenshot berita/jurnal/dokumen asli via `capture_ref.py` + `auto_zoom` + `stabilo` kuning + badge `domain · tahun`) atau diagram 2D sebab-akibat (`2d_anim` / `chart` / `counter`) agar audiens paham & percaya.]`
 `[SFX / AUDIO: Hentakan pembuka untuk mengunci perhatian (mis. sub_boom / riser / tape_stop / silence drop 0.4s sebelum punchline)]`
 `[DELIVERY: Tempo tegas, jeda setengah detik setelah klaim pembuka (opsional talking-head)]`
 
@@ -106,7 +106,8 @@ Paragraf berikutnya... [pause 0.6]
 
 - [ ] **Topic-First Clarity (Khusus Berita/Riset)**: Dalam 1–2 kalimat pertama, penonton langsung paham *video ini membahas apa* (subjek + inti temuan/berita), tanpa teka-teki bertele-tele.
 - [ ] **Anti-AI-Slop & Ada Rasa**: Terdengar seperti manusia yang punya sikap emosi jelas (bebas pola simetris `bukan cuma... tapi juga`, `di balik... tersimpan`, `mari kita bedah`, `pada akhirnya`, dan bebas ritme kalimat seragam tanpa jeda pendek).
-- [ ] **Scene 1 Mute-Test (Visual Badass)**: Jika Babak 1 ditonton tanpa suara selama 3 detik pertama, visual `[ON SCREEN]` tetap terlihat sinematik, kontras, dan bikin penasaran (bebas klise *orang ngetik*, *drone santai*, atau *talking-head polos*).
+- [ ] **Zero Stock Video & Zero Nano Banana**: Semua arahan `[ON SCREEN]` hanya memakai **Ilustrasi 2D (`2d_anim`/`anim2d`) + Sumber Referensi Kredibel (`reference` + `stabilo` / `chart` / `counter`) + `presenter`/`character`**—tanpa stock video internet atau gambar AI Nano Banana.
+- [ ] **Scene 1 Mute-Test (Visual Badass)**: Jika Babak 1 ditonton tanpa suara selama 3 detik pertama, kombinasi ilustrasi 2D + bukti referensi di `[ON SCREEN]` terlihat hidup, jelas maknanya, dan bikin penasaran (bebas background hitam polos atau teks slide statis).
 - [ ] **Anti-Boring (No Irrelevant Research)**: Bebas basa-basi ensiklopedia, tanggal admin, atau trivia riset yang tidak menggerakkan konflik (*hal yang tidak perlu dibahas sudah dibuang*).
 - [ ] **Anti-Artikel & Humor Natural**: Terdengar seperti manusia berkarakter yang sedang bercerita (bebas diksi kaku seperti `merupakan`, `hal tersebut`, `selain itu`, `furthermore`), ritme kalimat bervariasi, dan punya momen *wit*/humor yang pas dengan genre.
 - [ ] **Edit to Kill**: Untuk setiap bagian naskah, uji: *"Kalau bagian ini dihapus, apakah ceritanya tetap nyambung?"* DAN *"Apakah ini menaikkan ketegangan atau cuma pamer riset?"* Jika tidak menaikkan ketegangan, potong.
