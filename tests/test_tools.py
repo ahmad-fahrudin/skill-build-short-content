@@ -84,9 +84,22 @@ class HookScore(unittest.TestCase):
     def test_classify_tie_goes_to_first_listed(self):
         self.assertEqual(hookscore.classify("Stop wasting your mornings")[0], "The Mistake")
 
-    def test_twenty_nine_formulas(self):
-        self.assertEqual(len(hookscore.FORMULAS), 29)
-        self.assertEqual(len({f["id"] for f in hookscore.FORMULAS}), 29)
+    def test_thirty_one_formulas(self):
+        self.assertEqual(len(hookscore.FORMULAS), 31)
+        self.assertEqual(len({f["id"] for f in hookscore.FORMULAS}), 31)
+
+    def test_news_topic_first_hook_scores_high(self):
+        good_news = hookscore.score(
+            "Riset terbaru dari MIT menemukan bahwa mengandalkan AI terus-terusan menurunkan aktivitas otak lima puluh persen, dan dampaknya mulai terasa.",
+            mode="news",
+        )
+        bad_news = hookscore.score(
+            "Halo guys hari ini kita bakal bahas sebuah berita yang sangat menggemparkan dan luar biasa banget.",
+            mode="news",
+        )
+        self.assertGreater(good_news[1], bad_news[1])
+        self.assertGreaterEqual(good_news[1], 70)
+        self.assertIn("CLARITY", good_news[0])
 
     def test_cli_missing_file_fails(self):
         code, _, err = run("hookscore.py", "nope.txt")
@@ -217,6 +230,28 @@ class ScriptCheck(unittest.TestCase):
         joined = "\n".join(r["warnings"])
         self.assertIn("stiff article phrasing", joined)
         self.assertIn("merupakan", joined)
+
+    def test_warns_encyclopedia_filler(self):
+        hook = "Tiga menit sebelum bendungan itu jebol, ruang kendali justru mencatat tekanan air turun drastis. " + self.PARA_ID
+        boring_b1 = "Sebagaimana kita ketahui, perusahaan pengelola bendungan didirikan pada tahun seribu sembilan ratus delapan puluh dua di wilayah pegunungan utara."
+        boring_b2 = "Tapi petugas akhirnya menemukan catatan cadangan yang menyelamatkan warga desa sebelum air meluap ke lembah." + " " + self.PARA_ID[:55].rstrip() + "."
+        r = scriptcheck.check("\n\n".join([hook, boring_b1, boring_b2, self.PARA_ID]), names=[], sources=[], lo=100, hi=500, mode="story", require_sources=False)
+        joined = "\n".join(r["warnings"])
+        self.assertIn("boring encyclopedia/background filler", joined)
+        self.assertIn("didirikan pada tahun", joined)
+
+    def test_warns_ai_slop_and_robotic_rhythm(self):
+        hook = "Riset terbaru MIT menemukan bahwa penggunaan AI pasif menurunkan daya ingat pelajar hingga lima puluh persen. " + self.PARA_ID
+        slop_b1 = "Di balik kemudahannya yang luar biasa, teknologi ini tersimpan bahaya besar yang tidak cuma mengancam pelajar tapi juga masa depan kerja."
+        slop_b2 = "Pada akhirnya semua kembali ke cara kita memakainya setiap hari di era yang serba cepat ini tanpa ada batas yang jelas."
+        r_slop = scriptcheck.check("\n\n".join([hook, slop_b1, slop_b2, self.PARA_ID]), names=[], sources=[], lo=100, hi=500, mode="news", require_sources=False)
+        self.assertIn("AI-slop template phrasing", "\n".join(r_slop["warnings"]))
+
+        # Uniform 13-word sentences across 10 sentences with zero short punches
+        mono_s = "Teknologi baru ini mulai dipakai oleh banyak tim desain di kota besar sekarang."
+        mono_p = " ".join([mono_s] * 3)
+        r_mono = scriptcheck.check("\n\n".join([hook, mono_p, mono_p, mono_p, mono_p]), names=[], sources=[], lo=100, hi=500, mode="news", require_sources=False)
+        self.assertIn("flat robotic rhythm", "\n".join(r_mono["warnings"]))
 
 
 if __name__ == "__main__":

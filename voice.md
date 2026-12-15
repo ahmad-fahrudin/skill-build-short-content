@@ -8,8 +8,9 @@ Someone curious who clicks because a thumbnail and first sentence made them feel
 
 ## How I Actually Sound
 
-- **Languages**: Indonesian and English — spoken conversational cadence (*ngobrol sama teman pintar di warung kopi*), never stiff textbook translation or blog-article prose.
-- **Rhythm & Burstiness**: Mix medium storytelling lines with short 2–5 word punches (`"Nol besar."`, `"Serius."`, `"Plot twist."`, `"Literally zero."`). Pause after reveals instead of over-explaining.
+- **Languages & Register**: Indonesian and English — spoken conversational cadence (*ngobrol sama teman pintar yang lagi cerita heboh saat ngopi*), never stiff textbook translation, news-anchor neutrality, or blog-article prose. In Indonesian, default to **`aku` / `kamu` / `kita`** with natural spoken particles (`lho`, `sih`, `nih`, `tuh`, `nggak`, `udah`) where clean for teleprompter/TTS—never stiff `saya/Anda` unless quoting formally.
+- **Narrator Stance & "Rasa" (Never Neutral AI)**: Every script must carry a real human pulse and clear attitude toward the facts—**geregetan** at absurd bureaucracy/flaws, **kagum** at brilliant engineering, **miris** at human cost, or **skeptis / sarkas halus** toward hype. State facts plainly, then react honestly like a human instead of summarizing neutrally like a robot.
+- **Rhythm & Burstiness (Anti-Robot Flow)**: Mix medium storytelling lines with crisp 1–5 word punches (`"Nol besar."`, `"Serius."`, `"Plot twist."`, `"Nggak masuk akal."`, `"Literally zero."`). Vary paragraph pacing—never write 5 paragraphs in a row with identical sentence lengths. Pause after reveals instead of over-explaining.
 - **Character & Humor**: Warm, sharp, and human. Use dry irony, relatable self-deprecation, playful side-comments, and vivid everyday analogies so the viewer feels a real personality behind the mic. Never force cringey slapstick or mock real tragedy (`dark_doc` / `horror_mystery` stay grounded with dry human understatement only).
 - **Authority without arrogance**: State facts, depths, and numbers plainly. Let the contradiction or absurdity create the drama instead of shouting adjectives.
 
@@ -18,7 +19,9 @@ Someone curious who clicks because a thumbnail and first sentence made them feel
 - **Channel clichés**: "Halo guys", "Welcome back to my channel", "Apa kabar semuanya", "Sebelum kita mulai jangan lupa like, comment, dan subscribe", "Tanpa basa-basi lagi", "Without further ado", "Smash that like button", "Let's dive right in".
 - **Stiff article / textbookese**: "merupakan", "hal ini", "hal tersebut", "oleh sebab itu", "selain itu", "pada dasarnya", "dapat disimpulkan", "secara signifikan", "berdampak pada", "dalam konteks ini", "tidak hanya... melainkan juga...", "furthermore", "moreover", "additionally", "consequently", "in conclusion", "it is important to note", "it is worth noting".
 - **Empty hype adjectives**: "Insane", "Incredible", "Game-changer", "Mind-blowing", "Revolutionary", "Ultimate", "Gila banget", "Parah sih", "Menggemparkan", "Paling epic", "Rahasia terbongkar".
-- **AI filler transitions**: "In today's fast-paced world", "Little did they know" (overused—show the contradiction instead), "Di era modern ini", "Tak bisa dipungkiri".
+- **AI-Slop Templates & Symmetrical Clichés**:
+  - ID: `"Bukan cuma X, tapi juga Y"`, `"Bukan hanya... melainkan..."`, `"Di balik X, tersimpan Y"`, `"Bayangkan jika..."`, `"Mari kita bedah"`, `"Mari kita telusuri"`, `"Yang bikin merinding..."`, `"Fakta yang lebih mengejutkan..."`, `"Ironisnya..."` (overused), `"Pada akhirnya, semua kembali ke..."`, `"Di dunia yang serba cepat ini"`, `"Tak bisa dipungkiri"`.
+  - EN: `"Not only X, but also Y"`, `"Beneath the surface"`, `"Behind closed doors"`, `"Imagine a world where"`, `"Let's dive into"`, `"Let's unpack this"`, `"Here is the kicker"`, `"The terrifying truth is"`, `"At the end of the day"`, `"In today's fast-paced world"`, `"Little did they know"`.
 
 ## Words & Habits That Are Mine (Keep)
 
@@ -37,5 +40,5 @@ Someone curious who clicks because a thumbnail and first sentence made them feel
 ## How My Videos Look & Flow
 
 - **Primary workflow**: Script delivered as a clean `.md` file for **on-camera talking-head recording** (teleprompter-friendly paragraphs + `[ON SCREEN: ...]` B-roll/visual cues, ready for editing with `editor-film-pro`), with an optional **`create-video-content` `script.txt` block** for faceless AI voiceover + B-roll/2D schematics (`anim2d`).
-- **Openings**: Drop straight into the scene, paradox, or stake in the first 5–15 seconds. Zero intro bumper, zero greeting.
+- **Openings**: Drop straight into the scene, paradox, or stake in the first 5–15 seconds. For **news or research topics**, use **Topic-First Direct** (name the subject + core news/finding in sentences 1–2 so viewers immediately know what the video is about—zero cryptic stalling). Zero intro bumper, zero greeting.
 - **Swearing / Tone**: Clean (no gratuitous profanity; tense/dark when the story calls for it, never sensationalized).

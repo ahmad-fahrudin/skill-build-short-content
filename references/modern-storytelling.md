@@ -56,12 +56,12 @@ Even modern AI voices vary intonation; flat human delivery turns a strong script
 - **Optional Talking-Head Cues**: Mark beats with `[DELIVERY: slow/emphasize]`, `[DELIVERY: faster/build]`, or `[DELIVERY: lower/serious]` outside the spoken paragraph.
 - **The Voice Memo Self-Test**: Before filming or publishing, record the script on a phone voice recorder and listen back. **If you feel bored listening to your own delivery, your audience definitely will.**
 
-### Step 5. The "Edit to Kill" Method (Respect Viewer Time)
+### Step 5. The "Edit to Kill" Method (Respect Viewer Time & Kill Boring Research)
 Attention spans are shorter than ever; respecting the viewer's time is non-negotiable:
-- **Zero Fluff Opening**: Open immediately with **The 3-Second Rule** + **What-Why Combo** (Part II below), never channel greetings or rambling intros.
-- **The Deletion Litmus Test**: During editing, ask of every paragraph or tangent:
-  > *"Kalau bagian ini aku hapus, ceritanya bakal tetap nyambung atau enggak?"* ("If I cut this part, does the story still connect?")
-  > **If YES → DELETE IT.** Short and dense beats long and meandering (*muter-muter*).
+- **Zero Fluff Opening**: Open immediately with **The 3-Second Rule** + **What-Why Combo** (Part II below) + a **Badass Scene 1 visual** ([visual-direction.md](visual-direction.md)), never channel greetings, textbook background, or rambling intros.
+- **Two Mandatory Deletion Litmus Tests**: During editing, run BOTH tests on every paragraph, researched fact, or tangent:
+  1. **Connection Test**: *"Kalau bagian ini aku hapus, ceritanya bakal tetap nyambung atau enggak?"* ("If I cut this part, does the story still connect?") → **If YES, DELETE IT.**
+  2. **Anti-Boring / Relevance Test**: *"Apakah fakta hasil riset ini menaikkan konflik, taruhan, atau rasa penasaran—atau cuma info ensiklopedia/admin yang nggak perlu dibahas?"* → **If it's just background trivia, founding-date padding, or showing off research, DELETE IT.** Short and dense beats long and meandering (*muter-muter*).
 
 ### Step 6. The Value Documentation Principle (Trust Over Perfection)
 Views do not convert into opportunities or income; **trust** does. Audiences trust real humans, not curated perfection.
@@ -76,7 +76,7 @@ Views do not convert into opportunities or income; **trust** does. Audiences tru
 
 Viewers decide in **3 seconds** whether to stay or swipe. Never waste those 3 seconds on greetings, self-introductions, or slow throat-clearing (*"Halo guys, aku..."*).
 
-Pair a **verbal pattern interrupt** with an **unexpected `[ON SCREEN: ...]` visual** so the viewer immediately thinks: *"Ini apaan nih?"*
+Pair a **verbal pattern interrupt** with a **badass, curiosity-loaded `[ON SCREEN: ...]` visual** ([visual-direction.md](visual-direction.md)) that passes the **Mute-Test** (*even without audio, the first 3 seconds look intense, mysterious, or impossible to scroll past*) so the viewer immediately thinks: *"Ini apaan nih?"* Never recommend lazy Scene 1 wallpaper like *"orang mengetik di laptop"* or *"drone kota tenang"*.
 
 Five reliable 3-second hook triggers:
 1. **Direct Question**: Name a friction the viewer feels right now (*"Kamu pernah nggak capek sama kerjaan kamu?"*).
@@ -157,10 +157,10 @@ End with **one crisp, quotable closing sentence** (*satu kalimat pemungkas*) tha
 - [ ] **Audience Centric (`creator_story`)**: Mapped **Siapa**, **Kenapa (Zero)**, **Mau Apa (Hero)**, **Biar Apa (Angle)**, and **Problem** before locking the title.
 - [ ] **Authority Statement**: Locked **1-sentence `Message Statement`** (*Problem → Solution* or *Before → After*).
 - [ ] **Raw Authenticity**: Used **Spiral Writing** brain-dump / lived specifics (not generic AI filler).
-- [ ] **0–3 s**: Verbal hook + unexpected `[ON SCREEN: ...]` visual, zero greeting (**3-Second Rule**).
-- [ ] **Setup**: Opened with **What + Why** (not mundane *When & Where*).
+- [ ] **0–3 s**: Verbal hook + badass `[ON SCREEN: ...]` Shot 1/2 passing the **Mute-Test** per [visual-direction.md](visual-direction.md), zero greeting (**3-Second Rule**).
+- [ ] **Setup**: Opened with **What + Why** (not mundane *When & Where* or textbook definitions).
 - [ ] **3C & Rollercoaster**: Clear **Context → Conflict → Conclusion** bridge with ≥ 2 **rehooks** (`tapi` / `ternyata` / `oleh karena itu` / `but` / `turns out` / `therefore`), avoiding flat `lalu`/`kemudian`/`and then` chains.
 - [ ] **Conflict & Trust**: **Hero** (audience/protagonist) vs named **Villain** (obstacle), with creator as **Guide** and honest **Value Documentation** (real failures/process where relevant).
-- [ ] **Edit to Kill**: Cut every line where removing it leaves the story still connected.
+- [ ] **Edit to Kill (Anti-Boring)**: Cut every line that fails the Connection Test OR is boring encyclopedia/off-spine research trivia (*hal yang tidak perlu dibahas*).
 - [ ] **Delivery**: Checked vocal pacing (`[DELIVERY: ...]` cues) and passed the **Voice Memo Self-Test**.
 - [ ] **Close**: Single **Easy-to-Share** takeaway sentence worth screenshotting or repeating over coffee.

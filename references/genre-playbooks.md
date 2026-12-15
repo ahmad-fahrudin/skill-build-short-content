@@ -1,6 +1,8 @@
 # Storytelling Genre Playbooks (Auto-Selection Matrix)
 
-Automatically match the user's topic to one of the five archetypes below. State the chosen archetype in 1 line at the start so the user can override it if desired. Apply the 5 retention mechanics from [modern-storytelling.md](modern-storytelling.md) AND the spoken character & humor calibration from [voice-and-humor.md](voice-and-humor.md) across every archetype (3-Second Rule, What-Why Combo, Rollercoaster rehooking, Hero vs Villain, Easy-to-Share Ending).
+Automatically match the user's topic to one of the five archetypes below. State the chosen archetype in 1 line at the start so the user can override it if desired. Apply the 5 retention mechanics from [modern-storytelling.md](modern-storytelling.md), the anti-AI-slop & *ada rasa* rules from [voice-and-humor.md](voice-and-humor.md), and the badass Scene 1 visual rules from [visual-direction.md](visual-direction.md) across every archetype.
+
+**Topic-First News/Research Override (`--mode news`)**: Whenever the topic is **breaking news, a real-world case update, or a research/study breakdown** (inside `dark_doc`, `history_myth`, or `creator_story`), skip cryptic cold opens and state **`[Subject] + [Core Event/Finding]`** in sentences 1–2 so viewers immediately know what the video is about. Never open with encyclopedia/textbook background or generic Scene 1 wallpaper.
 
 ## 1. Auto-Detection Matrix
 
@@ -17,8 +19,8 @@ Automatically match the user's topic to one of the five archetypes below. State 
 ## 2. Act-by-Act Narrative Structures
 
 ### A. `dark_doc` — Scale, Mechanism & Failure
-1. **0–15 s Dramatic Scale / Crisis Hook**: Open *in media res* at the physical extreme or exact moment something failed. State the stakes or scale immediately.
-2. **Baseline (The Promise / Design)**: Why this machine, expedition, or system existed and why engineers/people trusted it.
+1. **0–15 s Dramatic Scale / Crisis Hook**: Open *in media res* at the physical extreme or exact moment something failed. Pair with a 2–3 cut high-contrast `montage` + `anim2d` / `hud` per [visual-direction.md](visual-direction.md) (never a calm drone establishing shot).
+2. **Baseline (Only What Explains the Failure)**: Why engineers trusted the design—cut routine construction/budget dates that don't drive the failure.
 3. **Escalation (Chain of Small Decisions)**: Layer each variable clearly. Visual cues (`[ON SCREEN: ...]`) alternate between real motion footage and schematic diagrams (`anim2d` cross-sections, depth counters, timelines).
 4. **~45% Midpoint Turn**: The overlooked flaw, hidden physics, or fatal assumption surfaces.
 5. **Climax & Aftermath**: Moment-by-moment breakdown of the failure/discovery, then what changed afterward.
@@ -33,8 +35,8 @@ Automatically match the user's topic to one of the five archetypes below. State 
 6. **Close**: Leave the viewer with the exact unanswered question or chilling confirmed fact.
 
 ### C. `history_myth` — Human Anchor & Primary Record
-1. **0–15 s Human Anchor or Paradox**: Start with one person facing an impossible choice, or a famous myth overturned by the actual text.
-2. **World & Stakes**: Briefly establish why that moment mattered without turning into a textbook summary.
+1. **0–15 s Human Anchor or Paradox**: Start with one person facing an impossible choice, or a famous myth overturned by the actual text—backed by archival `capture_ref` + `stabilo` or dramatic torch/ruin `montage` ([visual-direction.md](visual-direction.md)), never a flat portrait slideshow.
+2. **World & Stakes (No Textbook Preamble)**: Briefly establish why that moment mattered without turning into a birth-date/geography summary—cut any research trivia that doesn't drive the conflict.
 3. **Turning Points from the Source**: Follow the sequence in `brief.md`. Flag clearly when stepping outside the primary record (*"Dalam versi yang lebih belakangan..."* / *"Later retellings add..."*).
 4. **~45% Midpoint Turn**: The betrayal, miscalculation, or reversal of fortune.
 5. **Resolution & Legacy**: What actually happened at the end, tied back to the opening line.

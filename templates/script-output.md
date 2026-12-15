@@ -1,7 +1,8 @@
 # [Judul Proyek / Working Title]
 
-- **Genre Otomatis**: `dark_doc` | `horror_mystery` | `history_myth` | `fiction_philosophy` | `creator_story`
-- **Bahasa**: Indonesia / English
+- **Genre & Hook Mode**: `dark_doc` | `horror_mystery` | `history_myth` | `fiction_philosophy` | `creator_story` — Hook Mode: `story` | `news` (Topic-First Direct untuk berita/riset) | `creator`
+- **Narrator Stance & Rasa**: Emosi/sikap utama pembawaan narator (*geregetan / kagum / skeptis / miris / sarkas halus*) — agar naskah punya jiwa, bukan rangkuman netral ala AI.
+- **Bahasa**: Indonesia (`aku/kamu/kita`, lisan natural) / English
 - **Format & Estimasi Durasi**: `short` / `mini` / `deep` (~X menit, ~Y kata @ 150 wpm)
 - **Mode Produksi**: Talking-head (kamera sendiri) / Faceless (`create-video-content`)
 - **Message Statement (One Sentence Authority)**: 1 kalimat inti (*Problem → Solution* atau *Before → After*) — apa isi video ini dan kenapa audiens harus peduli.
@@ -39,9 +40,11 @@
 
 ### Babak 1 — The 3-Second Rule & What-Why Combo (00:00)
 
-Paragraf pembuka 30–75 kata tanpa angka digit, dash panjang, tanda kurung, atau titik koma agar mulus dibaca di depan kamera maupun TTS. Tulis seperti ngobrol langsung dengan satu orang—variasikan kalimat pendek 2–5 kata untuk *punch* dan langsung kunci dengan **What & Why** (hindari gaya artikel kaku maupun pembuka *Kapan & Di Mana*).
+Paragraf pembuka 30–75 kata tanpa angka digit, dash panjang, tanda kurung, atau titik koma agar mulus dibaca di depan kamera maupun TTS. Tulis seperti ngobrol langsung dengan satu orang—variasikan kalimat pendek 2–5 kata untuk *punch* dan langsung kunci dengan **What & Why** (hindari gaya artikel kaku, latar ensiklopedia yang membosankan, maupun pembuka *Kapan & Di Mana*).
 
-`[ON SCREEN: Visual pembuka yang unik/kontras untuk menghentikan scroll dalam 3 detik pertama]`
+`[ON SCREEN — SHOT 1 (0–3 s) | STOP-SCROLL HERO: Wajib lolos Mute-Test! Deskripsikan 2–3 cut montage cepat (0.9–1.5 s/cut) ATAU 1 frame kontras/ekstrem yang langsung memicu rasa penasaran — sebutkan framing, aksi/objek fisik, pencahayaan, dan query/preset seperti fetch_media "...", anim2d, collage, compare, atau presenter behind: true. DILARANG klise seperti "orang ngetik laptop", "drone kota tenang", atau "talking-head statis > 3 s".]`
+`[ON SCREEN — SHOT 2 (3–10 s) | CURIOSITY ESCALATION: Bukti visual atau kontradiksi tajam yang mempertegas taruhan/kejanggalan (mis. jarum meteran merah, sobekan dokumen collage, skema anim2d + hud, atau capture_ref dengan sorotan stabilo kuning).]`
+`[SFX / AUDIO: Hentakan pembuka untuk mengunci perhatian (mis. sub_boom / riser / tape_stop / silence drop 0.4s sebelum punchline)]`
 `[DELIVERY: Tempo tegas, jeda setengah detik setelah klaim pembuka (opsional talking-head)]`
 
 ---
@@ -88,17 +91,23 @@ Paragraf berikutnya... [pause 0.6]
 
 ---
 
-## 5. Sumber & Catatan Fakta (`brief.md` / `factcheck.md`)
+## 5. Sumber, Triage Riset & Catatan Fakta (`brief.md` / `factcheck.md`)
 
 - **Sumber Primer / Referensi**:
   - ...
+- **Fakta Riset yang Sengaja Dibuang (*Anti-Boring Kill List*)**:
+  - Catat 2–4 info membosankan/trivia hasil riset yang sengaja tidak dibahas (mis. tanggal berdiri rutin, biografi masa kecil, detail administratif) agar naskah tetap padat ketegangan.
 - **Catatan Kehati-hatian**:
   - Klaim/bagian yang masih diperdebatkan atau tradisi lisan dicatat jelas di sini.
 
 ---
 
-## 6. Cek Pra-Rekam (*Anti-Artikel*, *Edit-to-Kill* & *Voice Memo Self-Test*)
+## 6. Cek Pra-Rekam (*Anti-AI-Slop*, *Ada Rasa*, *Anti-Boring*, *Mute-Test* & *Voice Memo*)
 
+- [ ] **Topic-First Clarity (Khusus Berita/Riset)**: Dalam 1–2 kalimat pertama, penonton langsung paham *video ini membahas apa* (subjek + inti temuan/berita), tanpa teka-teki bertele-tele.
+- [ ] **Anti-AI-Slop & Ada Rasa**: Terdengar seperti manusia yang punya sikap emosi jelas (bebas pola simetris `bukan cuma... tapi juga`, `di balik... tersimpan`, `mari kita bedah`, `pada akhirnya`, dan bebas ritme kalimat seragam tanpa jeda pendek).
+- [ ] **Scene 1 Mute-Test (Visual Badass)**: Jika Babak 1 ditonton tanpa suara selama 3 detik pertama, visual `[ON SCREEN]` tetap terlihat sinematik, kontras, dan bikin penasaran (bebas klise *orang ngetik*, *drone santai*, atau *talking-head polos*).
+- [ ] **Anti-Boring (No Irrelevant Research)**: Bebas basa-basi ensiklopedia, tanggal admin, atau trivia riset yang tidak menggerakkan konflik (*hal yang tidak perlu dibahas sudah dibuang*).
 - [ ] **Anti-Artikel & Humor Natural**: Terdengar seperti manusia berkarakter yang sedang bercerita (bebas diksi kaku seperti `merupakan`, `hal tersebut`, `selain itu`, `furthermore`), ritme kalimat bervariasi, dan punya momen *wit*/humor yang pas dengan genre.
-- [ ] **Edit to Kill**: Untuk setiap bagian naskah, uji: *"Kalau bagian ini dihapus, apakah ceritanya tetap nyambung?"* Jika ya, potong.
+- [ ] **Edit to Kill**: Untuk setiap bagian naskah, uji: *"Kalau bagian ini dihapus, apakah ceritanya tetap nyambung?"* DAN *"Apakah ini menaikkan ketegangan atau cuma pamer riset?"* Jika tidak menaikkan ketegangan, potong.
 - [ ] **Voice Memo Self-Test (Talking-Head)**: Rekam draf sekali di voice note HP dan dengarkan ulang — variasi naik-turun volume, tempo, dan jeda agar tidak terdengar datar seperti robot.

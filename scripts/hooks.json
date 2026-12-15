@@ -1,11 +1,13 @@
 {
  "version": "2.0-storytelling",
- "note": "Twenty-one creator formulas plus eight bilingual (EN/ID) storytelling narrative formulas. Story hooks prioritize immediate scene/tension, paradox, concrete scale, or mystery anomaly rather than greeting or summary.",
+ "note": "Twenty-one creator formulas, eight storytelling narrative formulas, plus two Topic-First direct formulas for news and research. News/research hooks lead immediately with Subject + Core Finding/Event so the audience knows what the video is about in seconds.",
  "rules": [
   "Say or show what the title promised in the first fifteen seconds. No channel intros or greetings.",
+  "For news or research videos, state the exact Subject + Core Finding/Event in sentences 1-2 (Topic-First Direct)—never hide what the video is about behind vague mystery.",
   "One promise or one central mystery per opening.",
   "Exact beats big: 'fifty meters beneath Tokyo' or 'tiga menit sebelum peluncuran' beats 'massive secret'.",
-  "Never open with 'Halo guys' or 'Welcome back to the channel'."
+  "Never open with 'Halo guys' or 'Welcome back to the channel'.",
+  "Skip boring encyclopedia preambles (founding dates, dictionary definitions, routine background) and pair every opening with badass Scene 1 visuals (see references/visual-direction.md)."
  ],
  "hooks": [
   {
@@ -403,6 +405,30 @@
    "match": [
     "\\b(black box|logbook|court transcript|diary|expedition log|classified|declassified)\\b",
     "\\b(kotak hitam|buku harian|arsip|transkrip|rekaman suara|catatan ekspedisi|deklarasi|surat terakhir)\\b"
+   ]
+  },
+  {
+   "id": "topic-first-news",
+   "name": "Topic-First News Direct",
+   "mode": "news",
+   "shape": "Name the exact subject + what just happened + why it matters in sentences 1-2.",
+   "example": "OpenAI baru saja merilis fitur baru yang langsung memangkas waktu kerja tim desain hingga separuhnya, dan ini bikin banyak agensi mulai ketar-ketir.",
+   "fails_when": "Fails if it hides the subject behind vague mystery or opens with 'Halo guys'.",
+   "match": [
+    "\\b(baru saja|resmi|mengumumkan|merilis|memutuskan|melarang|membocorkan|mengubah|terbukti)\\b",
+    "\\b(just announced|just released|officially|confirmed|banned|leaked|revealed|new law|new policy)\\b"
+   ]
+  },
+  {
+   "id": "research-finding",
+   "name": "Research Finding Direct",
+   "mode": "news",
+   "shape": "State who ran the research + the exact surprising finding + real-world impact immediately.",
+   "example": "Riset terbaru dari MIT menemukan bahwa mengandalkan AI terus-terusan bikin aktivitas memori otak turun separuh.",
+   "fails_when": "Fails if you invent study numbers or bury the finding under boring methodology.",
+   "match": [
+    "\\b(riset|penelitian|studi|peneliti|ilmuwan|survei|laporan|data) (terbaru|baru|dari|menemukan|menunjukkan|mengungkap)\\b",
+    "\\b(new study|researchers|scientists|study from|survey|report) (found|shows|revealed|suggests|proves)\\b"
    ]
   }
  ]

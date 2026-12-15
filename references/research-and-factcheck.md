@@ -18,17 +18,24 @@ python3 $SKILL_DIR/scripts/sourcekit.py show source.txt 1200-1320
 
 `sourcekit.py` recognizes both English headings (`BOOK`, `PART`, `CHAPTER`, `CANTO`, `SECTION`, `ACT`, `SCENE`) and Indonesian headings (`BAB`, `PASAL`, `BAGIAN`, `EPISODE`, `ADEGAN`, `SURAT`, `KITAB`, `AYAT`), or any custom regex via `--heading`.
 
-## 2. Write the Research Brief (`brief.md`)
+## 2. Write & Triage the Research Brief (`brief.md`)
 
-Before drafting the script, compile `brief.md` inside the project folder:
+Before drafting the script, compile `brief.md` inside the project folder **and aggressively triage what stays out**:
 1. **Source Metadata**: Title, edition/translator/agency, year, URLs.
 2. **Chronology / Events in Order**: Each key event with exact citation (line numbers, page, or URL).
 3. **Verifiable Figures & Quotes**: Exact numbers, measurements, and short direct quotes worth using.
-4. **The Careful List**:
+4. **High-Voltage Beats (Yang Wajib Masuk Naskah)**: Only the 20% of researched facts that directly raise stakes, create paradox/surprise, trigger a reversal (`tapi` / `ternyata`), or sharpen the core conflict (`Message Statement`).
+5. **Kill List — Jangan Pernah Dibahas (Anti-Boring Triage)**: Explicitly park boring or off-spine research here so it NEVER leaks into the script:
+   - **Administrative / Origin Preambles**: Founding dates, company incorporation, routine committee approvals, or childhood/university trivia unless they directly cause the climax.
+   - **Encyclopedia / Textbook Filler**: Obvious definitions, geography stats, or generic historical overviews (*"Sejak zaman dahulu..."*, *"Perusahaan ini didirikan pada..."*).
+   - **Research Tangents (Pamer Riset)**: Interesting-to-the-writer side facts that do not move the central mystery, Hero vs Villain conflict, or viewer payoff forward.
+6. **The Careful List**:
    - What is disputed, missing, or uncertain in the record.
    - Popular myths or later retellings that contradict the primary source (if mentioned in the script, label them explicitly as popular myth or later tradition).
 
-**Rule**: Nothing factual enters the script unless it is in `brief.md` or verified directly from a real source.
+**Rules**:
+- **Zero Fabrication**: Nothing factual enters the script unless it is in `brief.md` or verified directly from a real source.
+- **80/20 Anti-Boring Rule**: Research exists to verify truth and hunt for hidden gold—never treat `brief.md` as a checklist where every fact must appear in the video. If a fact is 100% true but boring or irrelevant to the core tension, **keep it in the Kill List and out of the script**.
 
 ## 3. Independent Fact-Check Gate (`factcheck.md`)
 

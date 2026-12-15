@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""hookscore.py - score an opening line before you record it (bilingual EN/ID + story mode).
+"""hookscore.py - score an opening line before you record it (bilingual EN/ID + story & news modes).
 
     python3 hookscore.py hooks.txt                  # auto mode, one hook per line, ranked
     python3 hookscore.py hooks.txt --mode story     # tuned for storytelling / documentary cold opens
+    python3 hookscore.py hooks.txt --mode news      # tuned for Topic-First news & research openings
     python3 hookscore.py --hook "one line"          # score a single hook
     python3 hookscore.py --json hooks.txt           # machine-readable
 
 Supports English and Indonesian wordlists (filler, vague hype, spelled-out numbers, stakes,
-curiosity markers, and scene-immersion anchors). Heuristic scores highlight weak openings
-(greetings, channel intros, vague hype) — never treat a numeric score as a view guarantee.
+curiosity markers, scene-immersion anchors, and Topic-First news/research clarity). Heuristic
+scores highlight weak openings — never treat a numeric score as a view guarantee.
 """
 import argparse, json, os, re, sys
 
@@ -58,9 +59,19 @@ STAKE = re.compile(
     r"\b(lose|lost|wasting|waste|quit|fail|failed|broke|cost|risk|before|stop|never|die|dying|dead|"
     r"collapse|collapsed|sink|sank|vanished|fatal|trapped|disappear|disappeared|flood|sirens?|breach|"
     r"burst|cracked|exploded|explosion|emergency|disaster|crisis|threat|blackout|killed|murder|"
-    r"hilang|kehilangan|menghilang|lenyap|gagal|hancur|mati|tewas|runtuh|tenggelam|terjebak|rugi|"
-    r"bahaya|fatal|terlambat|musnah|nyawa|korban|risiko|bencana|terputus|padam|karam|banjir|sirene|"
-    r"alarm|jebol|bocor|retak|meledak|terbakar|darurat|krisis|ancaman|meletus|gempa|badai|terkunci)\b",
+    r"impact|affect|affected|change|changed|replace|replaced|ban|banned|drop|dropped|cut|halved|crash|"
+    r"hilang|kehilangan|menghilang|lenyap|gagal|hancur|mati|tewas|runtuh|tenggelam|terjebak|rugi|kerugian|"
+    r"bahaya|berbahaya|fatal|terlambat|musnah|nyawa|korban|risiko|bencana|terputus|padam|karam|banjir|sirene|"
+    r"alarm|jebol|bocor|retak|meledak|terbakar|darurat|krisis|ancaman|mengancam|terancam|meletus|gempa|badai|terkunci|"
+    r"dampak(?:nya)?|berdampak|mengubah|berubah|turun|menurun(?:kan)?|penurunan|naik|kenaikan|pangkas|memangkas|"
+    r"dilarang|melarang|ketar-ketir|tergantikan|menggantikan|terpaksa|mempengaruhi|berhenti)\b",
+    re.I,
+)
+NEWS_SIGNAL = re.compile(
+    r"\b(baru saja|resmi|riset|penelitian|studi|peneliti|ilmuwan|survei|laporan|berita|kasus|fakta|"
+    r"merilis|rilis|mengumumkan|menemukan|menunjukkan|mengungkap|membocorkan|memutuskan|melarang|terbukti|"
+    r"just|officially|released|announced|confirmed|discovered|found|revealed|leaked|banned|study|research|"
+    r"researchers|scientists|report|survey|data|update)\b",
     re.I,
 )
 CURIOSITY = re.compile(
@@ -119,15 +130,27 @@ def curiosity(t, story_hit=False):
     return max(0, min(100, 24 + n * 17 + q + story_bonus + closed))
 
 
-def brevity(t):
+def news_clarity(t):
+    w = words(t)
+    if not w:
+        return 0
+    filler_penalty = sum(1 for x in w if x in FILLER) * 14
+    vague_penalty = sum(1 for x in w if x in VAGUE) * 14
+    signals = len(NEWS_SIGNAL.findall(t))
+    proper = sum(1 for x in t.split()[1:] if x[:1].isupper()) + (1 if t.split() and t.split()[0][:1].isupper() else 0)
+    nums = len(CONCRETE.findall(t)) + len(SPELLED.findall(t))
+    return max(0, min(100, 30 + min(36, signals * 18) + min(24, proper * 8) + min(18, nums * 12) - filler_penalty - vague_penalty))
+
+
+def brevity(t, max_words=26):
     n = len(words(t))
     if n == 0:
         return 0
-    if 9 <= n <= 26:
+    if 9 <= n <= max_words:
         return 100
     if n < 9:
         return max(30, 100 - (9 - n) * 11)
-    return max(10, 100 - (n - 26) * 6)
+    return max(10, 100 - (n - max_words) * 6)
 
 
 def classify(t):
@@ -142,14 +165,28 @@ def classify(t):
 
 def score(t, mode="auto"):
     name, hits, fmode = classify(t)
-    is_story = mode == "story" or (mode == "auto" and fmode == "story")
-    parts = {
-        "SPECIFICITY": specificity(t),
-        "IMMERSION" if is_story else "ADDRESS": address(t, mode, fmode),
-        "STAKES": stakes(t),
-        "CURIOSITY": curiosity(t, story_hit=(hits > 0 and fmode == "story")),
-        "BREVITY": brevity(t),
-    }
+    is_news = mode == "news" or (mode == "auto" and fmode == "news")
+    is_story = (mode == "story" or (mode == "auto" and fmode == "story")) and not is_news
+    if is_news:
+        w = words(t)
+        vague_pen = sum(1 for x in w if x in VAGUE) * 14 + sum(1 for x in w if x in FILLER) * 12
+        has_impact = 18 if (STAKE.search(t) or CURIOSITY.search(t) or YOU.search(t)) else 0
+        directness = max(0, min(100, 42 + min(30, len(NEWS_SIGNAL.findall(t)) * 15) + has_impact + (10 if hits > 0 else 0) - vague_pen))
+        parts = {
+            "SPECIFICITY": specificity(t),
+            "CLARITY": news_clarity(t),
+            "STAKES": stakes(t),
+            "DIRECTNESS": directness,
+            "BREVITY": brevity(t, max_words=32),
+        }
+    else:
+        parts = {
+            "SPECIFICITY": specificity(t),
+            "IMMERSION" if is_story else "ADDRESS": address(t, mode, fmode),
+            "STAKES": stakes(t),
+            "CURIOSITY": curiosity(t, story_hit=(hits > 0 and fmode == "story")),
+            "BREVITY": brevity(t),
+        }
     vals = list(parts.values())
     verdict = round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals))
     return parts, verdict, name, hits
@@ -162,10 +199,12 @@ def band(v):
 FIX = {
     "SPECIFICITY": "swap one adjective for a number, a name, a place, or a date",
     "ADDRESS": "say 'you'/'kamu' early or switch to --mode story for cold-open immersion",
+    "CLARITY": "name the exact subject, study/source, and what happened in the first sentence",
     "IMMERSION": "anchor a concrete place, time, person, or sensory detail in the first line",
-    "STAKES": "name what is at risk, lost, or broken if events continue",
+    "STAKES": "name what is at risk, lost, changed, or impacted by this event",
     "CURIOSITY": "cut the half of the sentence that answers itself",
-    "BREVITY": "aim for 9 to 26 words. Read it out loud in one breath",
+    "DIRECTNESS": "drop filler/vague hype and state the core finding plus why it matters now",
+    "BREVITY": "aim for 9 to 26 words (up to 32 in news mode). Read it out loud in one breath",
 }
 
 
@@ -184,7 +223,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file", nargs="?", help="one hook per line")
     p.add_argument("--hook", help="score a single hook")
-    p.add_argument("--mode", choices=["auto", "creator", "story"], default="auto")
+    p.add_argument("--mode", choices=["auto", "creator", "story", "news"], default="auto")
     p.add_argument("--json", action="store_true")
     a = p.parse_args()
     if a.hook:
