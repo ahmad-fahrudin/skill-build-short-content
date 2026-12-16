@@ -1,53 +1,58 @@
-# Research & Independent Fact-Checking (`sourcekit.py`)
+# Deep Content Research & Fact-Check Gate (`research.md`)
 
-A factual storytelling channel lives or dies on trust: what you say happened must match the record. When the topic belongs to `dark_doc`, `history_myth`, or real-world `horror_mystery` (true crime / historical disasters), run this two-pass discipline. For `fiction_philosophy` or openly fictional horror, skip the external source gate and pass `--no-sources` to `scriptcheck.py`.
+Cerita fakta untuk Shorts berdurasi 45–60 detik justru butuh **riset jauh lebih dalam** daripada durasi panjang—karena dari puluhan fakta, lo cuma bakal ambil **20% emas paling gila, tajam, dan terverifikasi** untuk masuk ke naskah.
 
-## 1. Gather Primary Sources
+Jangan pernah langsung menulis naskah dari ingatan atau 1 artikel blog saja. Jalankan protokol riset 4 lapis berikut dan simpan hasilnya ke file **`research.md`** di folder proyek.
 
-Prefer primary records over secondary summaries or other YouTube videos:
-- Official incident reports (NTSB, NOAA, court transcripts, black-box logs), peer-reviewed papers, museum/archive records, or public-domain translations (Project Gutenberg, sacred-texts.com, archive.org).
-- Use `search_web` to verify exact dates, numbers, names, and official records.
-- If working from a long plain-text book, transcript, or report (`source.txt`), index and cite it with `sourcekit.py`:
+---
+
+## 1. Protokol Riset Mendalam (Multi-Sumber & Primer)
+
+Saat mendapat topik (sejarah, misteri, sains, kasus nyata, tokoh, atau berita riset):
+1. **Cari Sumber Primer, Bukan Rangkuman Sekunder**:
+   - Utamakan laporan resmi (NTSB, NOAA, arsip pengadilan, dokumen polisi), jurnal ilmiah/peer-reviewed, arsip museum/koran lama (`archive.org`, berita investigatif kredibel), atau transkrip asli.
+   - Hindari menjadikan video YouTube lain, postingan TikTok, atau blog clickbait sebagai sumber utama.
+2. **Aturan Minimal 2–3 Sumber Kredibel per Klaim Kunci**:
+   - Lakukan beberapa kueri `search_web` dengan sudut berbeda (kronologi, angka teknis, laporan investigasi, dan bantahan/klarifikasi).
+   - Cocokkan tanggal, angka, nama tokoh, lokasi, dan sebab-akibat di minimal 2–3 sumber independen sebelum dianggap valid.
+3. **Jika Sumber Berupa Teks Panjang / PDF / Laporan (`source.txt`)**:
+   - Gunakan `sourcekit.py` agar kutipan dan nomor barisnya akurat:
 
 ```bash
 python3 $SKILL_DIR/scripts/sourcekit.py index source.txt
-python3 $SKILL_DIR/scripts/sourcekit.py find source.txt "phrase"
-python3 $SKILL_DIR/scripts/sourcekit.py show source.txt "BAB III > Pasal 2"
+python3 $SKILL_DIR/scripts/sourcekit.py find source.txt "kata kunci"
 python3 $SKILL_DIR/scripts/sourcekit.py show source.txt 1200-1320
 ```
 
-`sourcekit.py` recognizes both English headings (`BOOK`, `PART`, `CHAPTER`, `CANTO`, `SECTION`, `ACT`, `SCENE`) and Indonesian headings (`BAB`, `PASAL`, `BAGIAN`, `EPISODE`, `ADEGAN`, `SURAT`, `KITAB`, `AYAT`), or any custom regex via `--heading`.
+---
 
-## 2. Write & Triage the Research Brief (`brief.md`)
+## 2. Simpan Bank Fakta ke `research.md`
 
-Before drafting the script, compile `brief.md` inside the project folder **and aggressively triage what stays out**:
-1. **Source Metadata**: Title, edition/translator/agency, year, URLs.
-2. **Chronology / Events in Order**: Each key event with exact citation (line numbers, page, or URL).
-3. **Verifiable Figures & Quotes**: Exact numbers, measurements, and short direct quotes worth using.
-4. **High-Voltage Beats (Yang Wajib Masuk Naskah)**: Only the 20% of researched facts that directly raise stakes, create paradox/surprise, trigger a reversal (`tapi` / `ternyata`), or sharpen the core conflict (`Message Statement`).
-5. **Kill List — Jangan Pernah Dibahas (Anti-Boring Triage)**: Explicitly park boring or off-spine research here so it NEVER leaks into the script:
-   - **Administrative / Origin Preambles**: Founding dates, company incorporation, routine committee approvals, or childhood/university trivia unless they directly cause the climax.
-   - **Encyclopedia / Textbook Filler**: Obvious definitions, geography stats, or generic historical overviews (*"Sejak zaman dahulu..."*, *"Perusahaan ini didirikan pada..."*).
-   - **Research Tangents (Pamer Riset)**: Interesting-to-the-writer side facts that do not move the central mystery, Hero vs Villain conflict, or viewer payoff forward.
-6. **The Careful List**:
-   - What is disputed, missing, or uncertain in the record.
-   - Popular myths or later retellings that contradict the primary source (if mentioned in the script, label them explicitly as popular myth or later tradition).
+Sebelum menulis naskah Short, susun `research.md` di folder proyek dengan struktur padat berikut:
 
-**Rules**:
-- **Zero Fabrication**: Nothing factual enters the script unless it is in `brief.md` or verified directly from a real source.
-- **80/20 Anti-Boring Rule**: Research exists to verify truth and hunt for hidden gold—never treat `brief.md` as a checklist where every fact must appear in the video. If a fact is 100% true but boring or irrelevant to the core tension, **keep it in the Kill List and out of the script**.
+1. **Inti Kasus / Topik**: 2–3 kalimat rangkuman kejadian nyata.
+2. **Kronologi & Angka Pasti** *(setiap poin wajib punya sumber)*:
+   - Waktu/tanggal pasti, lokasi, angka teknis (kedalaman, jarak, biaya, durasi, jumlah korban/dampak), dan urutan kejadian.
+3. **Detail Emas & Plot Twist (Bahan Naskah Short)**:
+   - Kumpulkan detail paling spesifik, ironis, atau tidak terduga yang langsung memancing rasa penasaran (*misal: 1 keputusan sepele yang memicu bencana, 1 catatan radio terakhir, 1 angka kontradiktif*).
+4. **Cek Anti-Hoaks / Mitos vs Fakta**:
+   - Catat klaim populer yang sering beredar di internet tapi **salah atau belum terbukti** menurut sumber primer—agar tidak ikut menyebarkan hoaks di naskah.
+5. **Daftar Sumber**: URL lengkap + nama institusi/media + tahun.
 
-## 3. Independent Fact-Check Gate (`factcheck.md`)
+**Filter 80/20 Sebelum Masuk Naskah**:
+- `research.md` menyimpan **semua** fakta penting agar naskah akurat dan lo punya amunisi kuat.
+- Naskah Short **hanya** mengambil fakta yang langsung mendorong rasa penasaran atau ketegangan cerita. Info rutin (tahun berdiri perusahaan, biografi masa kecil, detail administratif membosankan) tetap disimpan di `research.md`, **jangan dimasukkan ke naskah Short**.
 
-Whoever drafted the script should not be the one grading it on memory. Launch a fresh `research` subagent (or a clean verification pass reading only the script and the sources) with this checklist:
+---
 
-1. Check every factual claim in the script (who, when, where, numbers, cause-and-effect, quotes, order of events).
-2. Classify each claim:
-   - `SUPPORTED` — directly backed by the cited source/line range.
-   - `NOT IN SOURCE` — invented detail or unattributed popular lore.
-   - `CONTRADICTED` — the source says otherwise.
-   - `OVERSTATED` — true in spirit, but exaggerated or made more certain than the evidence supports.
-   - `FLAGGED` — present in a source, but editors/investigators mark it disputed.
-3. Write the verdict table and counts to `factcheck.md`. Do **not** silently edit the script without noting what changed.
+## 3. Gerbang Verifikasi Fakta (*Fact-Check Gate*)
 
-**Gate**: Do not hand over a factual script as "recording-ready" while any `CONTRADICTED` claim remains, and resolve or transparently qualify every `NOT IN SOURCE` / `OVERSTATED` / `FLAGGED` line.
+Setelah draf naskah Short selesai, lakukan pemeriksaan silang baris demi baris (atau pakai `research` subagent terpisah agar objektif):
+
+- Cocokkan **setiap** angka, tanggal, nama, kutipan, dan klaim sebab-akibat di naskah dengan `research.md`.
+- Tandai dan perbaiki langsung jika ada:
+  - Klaim yang **tidak ada di sumber** (hapus atau cari buktinya dulu).
+  - Klaim yang **melebih-lebihkan kepastian** (misal rumor atau teori disebut seolah fakta resmi—ubah menjadi jujur: *"Menurut dugaan penyelidik..."* atau *"Catatan resminya nggak pernah nemu..."*).
+  - Angka atau urutan waktu yang **melenceng** dari sumber primer.
+
+**Aturan Mutlak**: Nol karangan. Lebih baik naskah sedikit lebih sederhana tapi 100% akurat daripada dramatis tapi mengarang detail.

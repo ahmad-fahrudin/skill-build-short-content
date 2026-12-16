@@ -49,7 +49,7 @@ SPELLED = re.compile(
     r"puluh|ratus|seratus|ribu|seribu|juta|miliar|triliun|setengah|lusin)\b",
     re.I,
 )
-YOU = re.compile(r"\b(you|your|you're|youre|yourself|kamu|anda|kalian|kita|bayangkan|imagine)\b", re.I)
+YOU = re.compile(r"\b(you|your|you're|youre|yourself|kamu|anda|kalian|kita|lo|lu|elu|bayangkan|imagine)\b", re.I)
 SCENE_ANCHOR = re.compile(
     r"\b(at|in|inside|beneath|under|before|during|midnight|dawn|"
     r"di|pada|dalam|bawah|atas|tengah|saat|ketika|menjelang|sebelum|pukul|jam|malam|dini)\b",
