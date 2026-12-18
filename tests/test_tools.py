@@ -1,4 +1,4 @@
-"""Regression + Indonesian Shorts storytelling tests for yt-storytelling tools.
+"""Regression + Indonesian Shorts storytelling tests for build-short-content tools.
 
     python3 -m unittest discover -s tests -v
 """

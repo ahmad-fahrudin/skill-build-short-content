@@ -1,5 +1,5 @@
 ---
-name: yt-storytelling
+name: build-short-content
 description: >-
   Indonesian factual storytelling Shorts scriptwriter (~45–60 seconds) with deep
   multi-source content research. Researches primary sources, cross-checks dates,
@@ -10,11 +10,11 @@ description: >-
   script.
 ---
 
-# Factual Storytelling Shorts (`yt-storytelling`)
+# Factual Storytelling Shorts (`build-short-content`)
 
 Workflow khusus untuk riset fakta mendalam dan penulisan naskah **YouTube Shorts / Reels / TikTok berbasis cerita nyata (~45–60 detik)** dalam Bahasa Indonesia kasual yang terasa benar-benar seperti manusia.
 
-`SKILL_DIR` = `~/.gemini/config/skills/yt-storytelling` (simpan file hasil kerja seperti `research.md` dan file naskah `.md` di folder proyek aktif user, bukan di `$SKILL_DIR`).
+`SKILL_DIR` = `~/.gemini/config/skills/build-short-content` (simpan file hasil kerja seperti `research.md` dan file naskah `.md` di folder proyek aktif user, bukan di `$SKILL_DIR`).
 
 ## Prinsip Utama
 
