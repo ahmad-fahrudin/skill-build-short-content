@@ -7,7 +7,7 @@
   "One promise or one central mystery per opening.",
   "Exact beats big: 'fifty meters beneath Tokyo' or 'tiga menit sebelum peluncuran' beats 'massive secret'.",
   "Never open with 'Halo guys' or 'Welcome back to the channel'.",
-  "Skip boring encyclopedia preambles (founding dates, dictionary definitions, routine background) and pair every opening with badass Scene 1 visuals (see references/visual-direction.md)."
+  "Skip boring encyclopedia preambles (founding dates, dictionary definitions, routine background) and meta-news labels ('kasus viral', 'fenomena ini', 'berita terbaru')."
  ],
  "hooks": [
   {
@@ -119,7 +119,7 @@
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
     "\\bso you don'?t have to\\b",
-    "\\bsaya (coba|uji|habiskan) selama\\b"
+    "\\baku (coba|uji|habiskan) selama\\b"
    ]
   },
   {
@@ -412,7 +412,7 @@
    "name": "Topic-First News Direct",
    "mode": "news",
    "shape": "Name the exact subject + what just happened + why it matters in sentences 1-2.",
-   "example": "OpenAI baru saja merilis fitur baru yang langsung memangkas waktu kerja tim desain hingga separuhnya, dan ini bikin banyak agensi mulai ketar-ketir.",
+   "example": "OpenAI baru saja merilis fitur baru yang memangkas waktu kerja desainer hingga separuhnya.",
    "fails_when": "Fails if it hides the subject behind vague mystery or opens with 'Halo guys'.",
    "match": [
     "\\b(baru saja|resmi|mengumumkan|merilis|memutuskan|melarang|membocorkan|mengubah|terbukti)\\b",
@@ -429,6 +429,31 @@
    "match": [
     "\\b(riset|penelitian|studi|peneliti|ilmuwan|survei|laporan|data) (terbaru|baru|dari|menemukan|menunjukkan|mengungkap)\\b",
     "\\b(new study|researchers|scientists|study from|survey|report) (found|shows|revealed|suggests|proves)\\b"
+   ]
+  },
+  {
+   "id": "absurd-contrast",
+   "name": "Absurd Contrast",
+   "mode": "story",
+   "shape": "Put two real numbers, prices, or actions side by side with a sharp twist.",
+   "example": "Tiket naik gunung itu cuma 50 ribu, tapi orang ini bayar lebih dari 30 juta biar ditandu sampai puncak.",
+   "fails_when": "Fails if the contrast feels exaggerated or unverified.",
+   "match": [
+    "\\b(cuma|hanya)\\b.*\\b(tapi|padahal|malah|justru)\\b",
+    "\\b(orang lain|biasanya)\\b.*\\b(tapi|malah|justru|padahal)\\b"
+   ]
+  },
+  {
+   "id": "expectation-flip",
+   "name": "Expectation Flip",
+   "mode": "story",
+   "shape": "Call out what the viewer assumes first, then flip it immediately.",
+   "example": "Sebelum kamu mikir pendaki ini lagi cedera, bukan—dia sehat.",
+   "fails_when": "Fails if the flip is obvious or anticlimactic.",
+   "match": [
+    "\\bsebelum kamu (mikir|mengira|nyangka)\\b",
+    "\\bsekilas (kelihatan|terlihat|seperti)\\b.*\\b(padahal|ternyata|tapi)\\b",
+    "\\b(banyak orang|kamu pasti) (ngira|mengira|mikir)\\b.*\\b(padahal|ternyata|salah)\\b"
    ]
   }
  ]

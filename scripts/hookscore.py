@@ -49,7 +49,15 @@ SPELLED = re.compile(
     r"puluh|ratus|seratus|ribu|seribu|juta|miliar|triliun|setengah|lusin)\b",
     re.I,
 )
-YOU = re.compile(r"\b(you|your|you're|youre|yourself|kamu|anda|kalian|kita|lo|lu|elu|bayangkan|imagine)\b", re.I)
+YOU = re.compile(r"\b(you|your|you're|youre|yourself|kamu|kalian|kita|aku|bayangkan|imagine)\b", re.I)
+BANNED_PRONOUN = re.compile(r"\b(gue|gw|lo|lu|elu|saya|anda)\b", re.I)
+META_NEWS = re.compile(
+    r"\b(kasus viral|fenomena ini|berita terbaru|berita viral|cerita ini|kisah ini|fakta unik|fakta menarik|"
+    r"topik ini|kejadian ini|video viral|heboh di media sosial|bikin geleng-geleng|netizen ramai|warganet heboh|"
+    r"menurut laporan|kata pengelola)\b",
+    re.I,
+)
+CONTRAST_TURN = re.compile(r"\b(tapi|padahal|ternyata|malah|justru|bukan|sebelum kamu)\b", re.I)
 SCENE_ANCHOR = re.compile(
     r"\b(at|in|inside|beneath|under|before|during|midnight|dawn|"
     r"di|pada|dalam|bawah|atas|tengah|saat|ketika|menjelang|sebelum|pukul|jam|malam|dini)\b",
@@ -64,7 +72,8 @@ STAKE = re.compile(
     r"bahaya|berbahaya|fatal|terlambat|musnah|nyawa|korban|risiko|bencana|terputus|padam|karam|banjir|sirene|"
     r"alarm|jebol|bocor|retak|meledak|terbakar|darurat|krisis|ancaman|mengancam|terancam|meletus|gempa|badai|terkunci|"
     r"dampak(?:nya)?|berdampak|mengubah|berubah|turun|menurun(?:kan)?|penurunan|naik|kenaikan|pangkas|memangkas|"
-    r"dilarang|melarang|ketar-ketir|tergantikan|menggantikan|terpaksa|mempengaruhi|berhenti)\b",
+    r"dilarang|melarang|ketar-ketir|tergantikan|menggantikan|terpaksa|mempengaruhi|berhenti|"
+    r"biaya|ongkos|bayar|membayar|keluar|mengeluarkan|taruhan|nekat)\b",
     re.I,
 )
 NEWS_SIGNAL = re.compile(
@@ -96,7 +105,8 @@ def specificity(t):
     nums = len(CONCRETE.findall(t)) + len(SPELLED.findall(t))
     vague = sum(1 for x in w if x in VAGUE)
     filler = sum(1 for x in w if x in FILLER)
-    s = 34 + nums * 22 - vague * 16 - filler * 5
+    meta = len(META_NEWS.findall(t))
+    s = 34 + nums * 22 - vague * 16 - filler * 5 - meta * 20
     s += min(18, 6 * sum(1 for x in t.split()[1:] if x[:1].isupper()))
     return max(0, min(100, s))
 
@@ -104,12 +114,13 @@ def specificity(t):
 def address(t, mode="auto", formula_mode="creator"):
     n = len(YOU.findall(t))
     first = 30 if YOU.search(" ".join(t.split()[:6])) else 0
-    direct = max(0, min(100, 26 + n * 20 + first))
+    pron_pen = len(BANNED_PRONOUN.findall(t)) * 22
+    direct = max(0, min(100, 26 + n * 20 + first - pron_pen))
     use_story = mode == "story" or (mode == "auto" and formula_mode == "story")
     if not use_story:
         return direct
     w = words(t)
-    filler_penalty = sum(1 for x in w if x in FILLER) * 12
+    filler_penalty = sum(1 for x in w if x in FILLER) * 12 + len(META_NEWS.findall(t)) * 16 + pron_pen
     anchors = len(SCENE_ANCHOR.findall(t))
     proper = sum(1 for x in t.split()[1:] if x[:1].isupper())
     nums = len(CONCRETE.findall(t)) + len(SPELLED.findall(t))
@@ -134,23 +145,23 @@ def news_clarity(t):
     w = words(t)
     if not w:
         return 0
-    filler_penalty = sum(1 for x in w if x in FILLER) * 14
+    filler_penalty = sum(1 for x in w if x in FILLER) * 14 + len(META_NEWS.findall(t)) * 18 + len(BANNED_PRONOUN.findall(t)) * 18
     vague_penalty = sum(1 for x in w if x in VAGUE) * 14
-    signals = len(NEWS_SIGNAL.findall(t))
+    signals = len(NEWS_SIGNAL.findall(t)) + (1 if CONTRAST_TURN.search(t) else 0)
     proper = sum(1 for x in t.split()[1:] if x[:1].isupper()) + (1 if t.split() and t.split()[0][:1].isupper() else 0)
     nums = len(CONCRETE.findall(t)) + len(SPELLED.findall(t))
     return max(0, min(100, 30 + min(36, signals * 18) + min(24, proper * 8) + min(18, nums * 12) - filler_penalty - vague_penalty))
 
 
-def brevity(t, max_words=26):
+def brevity(t, max_words=20):
     n = len(words(t))
     if n == 0:
         return 0
-    if 9 <= n <= max_words:
+    if 8 <= n <= max_words:
         return 100
-    if n < 9:
-        return max(30, 100 - (9 - n) * 11)
-    return max(10, 100 - (n - max_words) * 6)
+    if n < 8:
+        return max(30, 100 - (8 - n) * 11)
+    return max(10, 100 - (n - max_words) * 7)
 
 
 def classify(t):
@@ -169,7 +180,7 @@ def score(t, mode="auto"):
     is_story = (mode == "story" or (mode == "auto" and fmode == "story")) and not is_news
     if is_news:
         w = words(t)
-        vague_pen = sum(1 for x in w if x in VAGUE) * 14 + sum(1 for x in w if x in FILLER) * 12
+        vague_pen = sum(1 for x in w if x in VAGUE) * 14 + sum(1 for x in w if x in FILLER) * 12 + len(META_NEWS.findall(t)) * 20 + len(BANNED_PRONOUN.findall(t)) * 18
         has_impact = 18 if (STAKE.search(t) or CURIOSITY.search(t) or YOU.search(t)) else 0
         directness = max(0, min(100, 42 + min(30, len(NEWS_SIGNAL.findall(t)) * 15) + has_impact + (10 if hits > 0 else 0) - vague_pen))
         parts = {
@@ -177,7 +188,7 @@ def score(t, mode="auto"):
             "CLARITY": news_clarity(t),
             "STAKES": stakes(t),
             "DIRECTNESS": directness,
-            "BREVITY": brevity(t, max_words=32),
+            "BREVITY": brevity(t, max_words=22),
         }
     else:
         parts = {
@@ -188,7 +199,8 @@ def score(t, mode="auto"):
             "BREVITY": brevity(t),
         }
     vals = list(parts.values())
-    verdict = round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals))
+    penalty = len(META_NEWS.findall(t)) * 14 + len(BANNED_PRONOUN.findall(t)) * 12
+    verdict = max(0, round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals)) - penalty)
     return parts, verdict, name, hits
 
 
@@ -204,7 +216,7 @@ FIX = {
     "STAKES": "name what is at risk, lost, changed, or impacted by this event",
     "CURIOSITY": "cut the half of the sentence that answers itself",
     "DIRECTNESS": "drop filler/vague hype and state the core finding plus why it matters now",
-    "BREVITY": "aim for 9 to 26 words (up to 32 in news mode). Read it out loud in one breath",
+    "BREVITY": "aim for 8 to 20 words (up to 22 in news mode) so it flows in one natural spoken breath",
 }
 
 

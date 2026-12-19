@@ -1,19 +1,19 @@
-# Deep Content Research & Fact-Check Gate (`research.md`)
+# Deep Content Research, Story Angle & Fact-Check Gate (`research.md`)
 
-Cerita fakta untuk Shorts berdurasi 45–60 detik justru butuh **riset jauh lebih dalam** daripada durasi panjang—karena dari puluhan fakta, lo cuma bakal ambil **20% emas paling gila, tajam, dan terverifikasi** untuk masuk ke naskah.
+Cerita fakta untuk Shorts berdurasi 45–55 detik butuh **riset jauh lebih dalam** daripada video panjang—karena dari puluhan fakta, kamu cuma bakal menyaring **20% emas paling hidup dan tajam** untuk masuk ke naskah.
 
-Jangan pernah langsung menulis naskah dari ingatan atau 1 artikel blog saja. Jalankan protokol riset 4 lapis berikut dan simpan hasilnya ke file **`research.md`** di folder proyek.
+Jangan pernah langsung menulis naskah dari ingatan atau merangkum 1 artikel berita. Jalankan protokol riset dan penyaringan cerita berikut.
 
 ---
 
 ## 1. Protokol Riset Mendalam (Multi-Sumber & Primer)
 
-Saat mendapat topik (sejarah, misteri, sains, kasus nyata, tokoh, atau berita riset):
+Saat mendapat topik (berita viral, sejarah, misteri, sains, kasus nyata, atau tokoh):
 1. **Cari Sumber Primer, Bukan Rangkuman Sekunder**:
-   - Utamakan laporan resmi (NTSB, NOAA, arsip pengadilan, dokumen polisi), jurnal ilmiah/peer-reviewed, arsip museum/koran lama (`archive.org`, berita investigatif kredibel), atau transkrip asli.
+   - Utamakan laporan resmi (NTSB, NOAA, arsip pengadilan, dokumen polisi), jurnal ilmiah/peer-reviewed, arsip koran, atau wawancara langsung narasumber di media kredibel.
    - Hindari menjadikan video YouTube lain, postingan TikTok, atau blog clickbait sebagai sumber utama.
 2. **Aturan Minimal 2–3 Sumber Kredibel per Klaim Kunci**:
-   - Lakukan beberapa kueri `search_web` dengan sudut berbeda (kronologi, angka teknis, laporan investigasi, dan bantahan/klarifikasi).
+   - Lakukan beberapa kueri `search_web` dengan sudut berbeda (kronologi, angka teknis, motif pelaku/tokoh, dan bantahan/klarifikasi).
    - Cocokkan tanggal, angka, nama tokoh, lokasi, dan sebab-akibat di minimal 2–3 sumber independen sebelum dianggap valid.
 3. **Jika Sumber Berupa Teks Panjang / PDF / Laporan (`source.txt`)**:
    - Gunakan `sourcekit.py` agar kutipan dan nomor barisnya akurat:
@@ -28,31 +28,36 @@ python3 $SKILL_DIR/scripts/sourcekit.py show source.txt 1200-1320
 
 ## 2. Simpan Bank Fakta ke `research.md`
 
-Sebelum menulis naskah Short, susun `research.md` di folder proyek dengan struktur padat berikut:
+Sebelum menyusun naskah Short, susun `research.md` di folder proyek dengan struktur padat berikut:
 
 1. **Inti Kasus / Topik**: 2–3 kalimat rangkuman kejadian nyata.
 2. **Kronologi & Angka Pasti** *(setiap poin wajib punya sumber)*:
-   - Waktu/tanggal pasti, lokasi, angka teknis (kedalaman, jarak, biaya, durasi, jumlah korban/dampak), dan urutan kejadian.
-3. **Detail Emas & Plot Twist (Bahan Naskah Short)**:
-   - Kumpulkan detail paling spesifik, ironis, atau tidak terduga yang langsung memancing rasa penasaran (*misal: 1 keputusan sepele yang memicu bencana, 1 catatan radio terakhir, 1 angka kontradiktif*).
+   - Waktu/tanggal pasti, lokasi lengkap, angka teknis (kedalaman, jarak, biaya, durasi, jumlah kru/korban), dan urutan kejadian.
+3. **Detail Emas & Motif Manusia (Bahan Naskah Short)**:
+   - Kumpulkan detail paling manusiawi, ironis, atau tidak terduga (*misal: alasan pribadi di balik keputusan aneh, 1 catatan radio terakhir, kontras sebelum vs sesudah*).
 4. **Cek Anti-Hoaks / Mitos vs Fakta**:
-   - Catat klaim populer yang sering beredar di internet tapi **salah atau belum terbukti** menurut sumber primer—agar tidak ikut menyebarkan hoaks di naskah.
+   - Catat klaim populer yang sering beredar di internet tapi **salah atau belum terbukti**—agar naskah tidak ikut menyebarkan hoaks.
 5. **Daftar Sumber**: URL lengkap + nama institusi/media + tahun.
-
-**Filter 80/20 Sebelum Masuk Naskah**:
-- `research.md` menyimpan **semua** fakta penting agar naskah akurat dan lo punya amunisi kuat.
-- Naskah Short **hanya** mengambil fakta yang langsung mendorong rasa penasaran atau ketegangan cerita. Info rutin (tahun berdiri perusahaan, biografi masa kecil, detail administratif membosankan) tetap disimpan di `research.md`, **jangan dimasukkan ke naskah Short**.
 
 ---
 
-## 3. Gerbang Verifikasi Fakta (*Fact-Check Gate*)
+## 3. Kunci 1 Angle Cerita & Emosi Inti (Filter 80/20)
 
-Setelah draf naskah Short selesai, lakukan pemeriksaan silang baris demi baris (atau pakai `research` subagent terpisah agar objektif):
+`research.md` menyimpan **semua** fakta lengkap, tapi naskah Short **bukan rangkuman `research.md`**. Sebelum menulis hook:
+- **Pilih 1 Angle Tunggal**: Jangan menceritakan semuanya! Pilih satu benang merah paling kuat (misal: *motif balas dendam/kegagalan sebelumnya*, *kontras absurd antara biaya dan hasil*, atau *satu keputusan kecil yang memicu bencana*).
+- **Saring Detail Administratif**: Asal desa/kecamatan, nama resmi instansi, jabatan narasumber, dan tanggal rinci hampir selalu cukup tinggal di `research.md`—kecuali kalau detail itu sendiri adalah kejutan utama ceritanya.
+- **Ubah Kutipan Berita jadi Cerita Langsung**: Jangan menulis *"Menurut pengelola basecamp X, dulu..."*. Ambil intinya saja (*"Ternyata dulu dia pernah..."*) selama faktanya tetap setia pada sumber.
 
-- Cocokkan **setiap** angka, tanggal, nama, kutipan, dan klaim sebab-akibat di naskah dengan `research.md`.
+---
+
+## 4. Gerbang Verifikasi Fakta (*Fact-Check Gate*)
+
+Setelah draf naskah Short selesai, lakukan pemeriksaan silang baris demi baris:
+
+- Cocokkan **setiap** angka, jarak, biaya, sebab-akibat, dan klaim motif di naskah dengan `research.md`.
 - Tandai dan perbaiki langsung jika ada:
-  - Klaim yang **tidak ada di sumber** (hapus atau cari buktinya dulu).
-  - Klaim yang **melebih-lebihkan kepastian** (misal rumor atau teori disebut seolah fakta resmi—ubah menjadi jujur: *"Menurut dugaan penyelidik..."* atau *"Catatan resminya nggak pernah nemu..."*).
+  - Klaim atau motif yang **tidak ada di sumber** (hapus atau cari buktinya dulu—jangan menebak perasaan/pikiran tokoh kalau tidak disebut di sumber).
+  - Klaim yang **melebih-lebihkan kepastian** (ubah rumor atau rencana menjadi jujur: *"kabarnya..."*, *"menurut dugaan..."*).
   - Angka atau urutan waktu yang **melenceng** dari sumber primer.
 
-**Aturan Mutlak**: Nol karangan. Lebih baik naskah sedikit lebih sederhana tapi 100% akurat daripada dramatis tapi mengarang detail.
+**Aturan Mutlak**: Nol karangan. Lebih baik naskah sederhana tapi akurat dan hidup daripada dramatis tapi mengarang detail.
