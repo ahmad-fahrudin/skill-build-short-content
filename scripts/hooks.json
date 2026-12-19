@@ -1,13 +1,13 @@
 {
- "version": "2.0-storytelling",
- "note": "Twenty-one creator formulas, eight storytelling narrative formulas, plus two Topic-First direct formulas for news and research. News/research hooks lead immediately with Subject + Core Finding/Event so the audience knows what the video is about in seconds.",
+ "version": "3.0-david-style",
+ "note": "Twenty-one creator formulas, eight storytelling narrative formulas, two Topic-First direct formulas for news/research, plus three Bang David signature formulas (consequence-contrast, napkin-math, bs-callout).",
  "rules": [
-  "Say or show what the title promised in the first fifteen seconds. No channel intros or greetings.",
-  "For news or research videos, state the exact Subject + Core Finding/Event in sentences 1-2 (Topic-First Direct)—never hide what the video is about behind vague mystery.",
-  "One promise or one central mystery per opening.",
-  "Exact beats big: 'fifty meters beneath Tokyo' or 'tiga menit sebelum peluncuran' beats 'massive secret'.",
-  "Never open with 'Halo guys' or 'Welcome back to the channel'.",
-  "Skip boring encyclopedia preambles (founding dates, dictionary definitions, routine background) and meta-news labels ('kasus viral', 'fenomena ini', 'berita terbaru')."
+  "Say or show the real-world consequence, napkin math, or bullshit callout in the first 4 seconds. No channel intros or greetings.",
+  "For news or research videos, state the exact Subject + Core Finding/Impact in sentences 1-2 (Topic-First Direct)—never hide behind abstract leaderboards or vague mystery.",
+  "One promise, one contrast, or one central mystery per opening.",
+  "Exact beats big: 'margin 20% dipotong 15%' or '18 ms buat blokir spam judi' beats 'rahasia besar' or 'ngalahin benchmark'.",
+  "Never open with 'Halo guys', 'Welcome back', or 'aku/kamu' / 'saya/Anda'. Use Bang David's voice: gua/lu/kalian.",
+  "Skip boring encyclopedia preambles, meta-news labels ('kasus viral', 'fenomena ini'), and abstract leaderboard boasts ('ngalahin GPT X di satu leaderboard riset')."
  ],
  "hooks": [
   {
@@ -119,7 +119,7 @@
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
     "\\bso you don'?t have to\\b",
-    "\\baku (coba|uji|habiskan) selama\\b"
+    "\\b(gua|gue) (coba|uji|beli|bikin|habiskan|langganan)\\b"
    ]
   },
   {
@@ -306,8 +306,8 @@
     "^if you\\b",
     "\\bfor (anyone|everyone|people) who\\b",
     "\\byou specifically\\b",
-    "^(jika|kalau) kamu\\b",
-    "\\bbagi kamu yang\\b"
+    "^(jika|kalau|kalo) (lu|kalian)\\b",
+    "\\bbuat kalian yang\\b"
    ]
   },
   {
@@ -448,12 +448,54 @@
    "name": "Expectation Flip",
    "mode": "story",
    "shape": "Call out what the viewer assumes first, then flip it immediately.",
-   "example": "Sebelum kamu mikir pendaki ini lagi cedera, bukan—dia sehat.",
+   "example": "Sebelum lu mikir pendaki ini lagi cedera, bukan—dia sehat.",
    "fails_when": "Fails if the flip is obvious or anticlimactic.",
    "match": [
-    "\\bsebelum kamu (mikir|mengira|nyangka)\\b",
+    "\\bsebelum (lu|lo|kalian) (mikir|mengira|nyangka)\\b",
     "\\bsekilas (kelihatan|terlihat|seperti)\\b.*\\b(padahal|ternyata|tapi)\\b",
-    "\\b(banyak orang|kamu pasti) (ngira|mengira|mikir)\\b.*\\b(padahal|ternyata|salah)\\b"
+    "\\b(banyak orang|lu pasti|kalian pasti) (ngira|mengira|mikir)\\b.*\\b(padahal|ternyata|salah)\\b"
+   ]
+  },
+  {
+   "id": "consequence-contrast",
+   "name": "Consequence Contrast (David)",
+   "mode": "story",
+   "shape": "Small harmless failure vs real-world costly failure side by side.",
+   "example": "AI salah jawab, lu masih bisa protes. Tapi kalau AI salah proses refund pelanggan, yang protes finance.",
+   "fails_when": "Fails if the second consequence isn't concrete and immediately relatable.",
+   "match": [
+    "\\bsalah\\b.{1,45}\\btapi (kalau|kalo)\\b.{1,45}\\bsalah\\b",
+    "\\bmasih bisa\\b.{1,45}\\btapi (kalau|kalo)\\b",
+    "\\bmakanya\\b.{1,45}\\bbelum tentu\\b",
+    "\\bkalau (lu|kalian)\\b.{1,45}\\byang (kena|protes|rugi|boncos|repot)\\b"
+   ]
+  },
+  {
+   "id": "napkin-math",
+   "name": "Napkin Math (David)",
+   "mode": "news",
+   "shape": "Drop quick everyday arithmetic on price, margin, commission, or latency to expose the real cost.",
+   "example": "Kalau margin kalian 20% dan potongan marketplace 15%, itu 75% untung kalian udah dimakan.",
+   "fails_when": "Fails if the math is wrong or unverified in research.md.",
+   "match": [
+    "\\bmargin\\b.{1,45}\\b(potongan|biaya|komisi|untung|dimakan|sisa)\\b",
+    "\\b\\d+(\\.\\d+)?\\s?(%|persen|rb|ribu|juta|miliar|dolar|ms)\\b.{1,45}\\b(sisa|dimakan|cuma|doang|vs|dibanding|bedanya)\\b",
+    "\\b(jual|modal|harga)\\b.{1,35}\\b(sisa|untung|potongan|rugi|boncos)\\b"
+   ]
+  },
+  {
+   "id": "bs-callout",
+   "name": "BS Callout / Anti-Gimmick (David)",
+   "mode": "story",
+   "shape": "Call out hype, empty classes, or excuses directly with sharp everyday logic.",
+   "example": "Kalau dia beneran cuan miliaran dari AI, ngapain jualan kelas 300 ribu?",
+   "fails_when": "Fails if it sounds bitter without clear logical proof.",
+   "match": [
+    "\\bngapain (jualan|bagi-bagi|bikin kelas)\\b",
+    "\\b(gimik|gimmick)\\b",
+    "\\byang ada (itu )?(enggak|nggak|gak) mau\\b",
+    "\\bbukan (enggak|nggak|gak) bisa\\b",
+    "\\b(bullshit|slop)\\b"
    ]
   }
  ]

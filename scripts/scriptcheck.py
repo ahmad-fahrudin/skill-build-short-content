@@ -12,26 +12,39 @@ sys.path.insert(0, HERE)
 from hookscore import score as hookscore  # noqa: E402
 
 FORMATS = {
-    "short": (100, 165),
+    "short": (115, 165),   # ~45-55s @ ~170 WPM (ideal 125-155)
+    "reel":  (170, 260),   # ~60-90s @ ~170 WPM
+    "deep":  (290, 520),   # ~2-3 min @ ~170 WPM
 }
 
 COMMON = set("""a an and as at but by for from he her his i if in into is it its no nor not of on or our she so that the
 their them then there they this those though to was we were what when where which while who why with you your yet
 ada adalah agar akan aku atau bahkan bahwa banyak baru beberapa belum bersama bisa bukan bulan dalam dan dari dengan
-di dia dua empat enam gak nggak hanya hari harus hingga ini itu jadi jangan jika juga kalau kami kamu kalian
+di dia dua empat enam gak nggak enggak hanya hari harus hingga ini itu jadi jangan jika juga kalau kalo kami kamu kalian
 karena ke kedua kemudian ketika kita kurang lagi lalu lebih lima malam maka masih mereka namun nanti oleh pada
 pagi paling para pernah pertama puluh ratusan ribu saat satu sampai sebab sebelum sedang sejak sekarang selain
 semua sendiri sepuluh seratus seribu setelah setiap siapa sudah tahun tak tapi tanpa telah tentang tetapi tiga tidak
-tujuh untuk waktu yang udah sih lho kan nih tuh""".split())
+tujuh untuk waktu yang udah sih lho kan nih tuh gua gue lu lo bro bang teman coy anjir waduh damn bullshit
+gimmick gimik slop bansos cuan simpel ai gpt vps umkm php node llm api js ts""".split())
 
 # Only flag symbols that clutter human reading or come from raw markdown/drafting leaks.
 # Normal digits (1998, 50%) and normal quotes are allowed for human-read Shorts scripts.
 BAD = re.compile(r"[;\[\]—]|--|(?<=\w)-(?=\s)|(?<=\s)-(?=\w)")
-BANNED_PRONOUN = re.compile(r"\b(gue|gw|lo|lu|elu|saya|anda)\b", re.I)
-KALIAN_RE = re.compile(r"\bkalian\b", re.I)
+BANNED_PRONOUN = re.compile(r"\b(aku|kamu|saya|anda)\b", re.I)
 META_NEWS_OPEN = re.compile(
     r"\b(kasus viral|fenomena ini|berita terbaru|berita viral|cerita ini|kisah ini|"
     r"fakta unik|fakta menarik|topik ini|kejadian ini|video viral|heboh di media sosial)\b",
+    re.I,
+)
+LEADERBOARD_HOOK = re.compile(
+    r"\b((?:ngalahin|mengalahkan).{0,55}\b(?:leaderboard|benchmark|riset)\b|"
+    r"di satu leaderboard|skor benchmark|nilai benchmark)\b",
+    re.I,
+)
+AI_TRANSLATE = re.compile(
+    r"\b(menyenangkan manusia|memberi probabilitas|mengasih probabilitas|"
+    r"meneruskan pesan ke bagian sesuai|konsekuensinya adalah|dalam hal ini|"
+    r"dengan kata lain|memainkan peran penting|secara efektif|secara keseluruhan)\b",
     re.I,
 )
 NEWS_REPORTING = re.compile(
@@ -42,8 +55,8 @@ NEWS_REPORTING = re.compile(
     re.I,
 )
 QUOTED_SPEECH = re.compile(r'"[^"]*"|“[^”]*”')
-MID_TURN = re.compile(r"\b(but|yet|however|tapi|tetapi|namun|padahal|ternyata|justru|masalahnya|anehnya)\b", re.I)
-REHOOK_TURN = re.compile(r"\b(but|yet|however|although|except|turns out|instead|therefore|tapi|tetapi|namun|padahal|ternyata|meskipun|walau|walaupun|justru|masalahnya|anehnya|parahnya|ujung-ujungnya)\b", re.I)
+MID_TURN = re.compile(r"\b(but|yet|however|tapi|tetapi|namun|padahal|ternyata|justru|masalahnya|anehnya|makanya|pertanyaannya|ujungnya|yang benar tuh)\b", re.I)
+REHOOK_TURN = re.compile(r"\b(but|yet|however|although|except|turns out|instead|therefore|tapi|tetapi|namun|padahal|ternyata|meskipun|walau|walaupun|justru|masalahnya|anehnya|parahnya|ujungnya|ujung-ujungnya|makanya|pertanyaannya|intinya)\b", re.I)
 FLAT_CONNECTORS = re.compile(r"\b(lalu|kemudian|selanjutnya|setelah itu|and then)\b", re.I)
 STIFF_ARTICLE = re.compile(
     r"\b(merupakan|hal ini|hal tersebut|oleh sebab itu|oleh karena itu|selain itu|pada dasarnya|dapat disimpulkan|"
@@ -90,25 +103,26 @@ def load(path):
     return open(path, encoding="utf-8-sig").read(), [], []
 
 
-def check(text, names=(), sources=(), lo=100, hi=165, hook_min=60, mode="story", require_sources=True):
+def check(text, names=(), sources=(), lo=115, hi=165, hook_min=60, mode="story", require_sources=True):
     paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     errors, warns = [], []
     total = sum(len(p.split()) for p in paras)
     if not lo <= total <= hi:
-        errors.append(f"length {total} words; target {lo}-{hi} words (~45-55s Short with natural flow, ideal 115-150)")
+        errors.append(f"length {total} words; target {lo}-{hi} words (~170 WPM Bang David pace)")
     names = set(names)
     seen = {}
     stiff, stiff_count = [], 0
     filler_hits = []
     slop_hits = []
+    translate_hits = []
     banned_pron_hits = []
     news_rep_hits = []
-    kalian_count = 0
     sent_lens = []
+    beat_hi = 110 if hi > 200 else 80
     for i, p in enumerate(paras):
         n = len(p.split())
-        if not 8 <= n <= 70:
-            errors.append(f"beat {i}: {n} words (keep 8-70 for snappy breath-paced beats)")
+        if not 8 <= n <= beat_hi:
+            errors.append(f"beat {i}: {n} words (keep 8-{beat_hi} for crisp ~170 WPM beats)")
         bad = sorted(set(m.group(0) for m in BAD.finditer(p)))
         if bad:
             errors.append(f"beat {i}: {' '.join(bad)} - remove messy symbols like brackets, semicolons, or em-dashes")
@@ -119,11 +133,13 @@ def check(text, names=(), sources=(), lo=100, hi=165, hook_min=60, mode="story",
             pr = m.group(0).lower()
             if pr not in banned_pron_hits:
                 banned_pron_hits.append(pr)
-        kalian_count += len(KALIAN_RE.findall(unquoted))
         if i == 0:
             meta = sorted(set(m.group(0).lower() for m in META_NEWS_OPEN.finditer(p)))
             if meta:
-                errors.append(f"opening uses meta-news/clickbait wrapper ({', '.join(meta)}) - start directly inside the scene or concrete contrast")
+                errors.append(f"opening uses meta-news/clickbait wrapper ({', '.join(meta)}) - start with consequence contrast, napkin math, or bullshit callout")
+            lb = sorted(set(re.sub(r"\s+", " ", m.group(0).lower()).strip() for m in LEADERBOARD_HOOK.finditer(p)))
+            if lb:
+                warns.append(f"abstract leaderboard/benchmark hook ({', '.join(lb)}) - switch to concrete everyday consequence or napkin math")
         for m in NEWS_REPORTING.finditer(p):
             phr = m.group(0).lower()
             if phr not in news_rep_hits:
@@ -175,14 +191,18 @@ def check(text, names=(), sources=(), lo=100, hi=165, hook_min=60, mode="story",
             phr = re.sub(r"\s+", " ", m.group(0).lower()).strip()
             if phr not in slop_hits:
                 slop_hits.append(phr)
+        for m in AI_TRANSLATE.finditer(p):
+            phr = re.sub(r"\s+", " ", m.group(0).lower()).strip()
+            if phr not in translate_hits:
+                translate_hits.append(phr)
     if banned_pron_hits:
-        errors.append(f"uses banned pronoun ({', '.join(banned_pron_hits)}) - rewrite using aku/kamu")
+        errors.append(f"uses banned pronoun ({', '.join(banned_pron_hits)}) - rewrite in Bang David style using gua/lu/kalian")
     if news_rep_hits:
         errors.append(f"newspaper-style attribution/summary ({', '.join(news_rep_hits[:3])}) - tell the human story directly instead of reporting like news")
-    if kalian_count >= 2:
-        warns.append(f"'kalian' used {kalian_count} times - prefer 'kamu'/'kita' for intimate aku/kamu storytelling")
     if stiff_count >= 1:
-        warns.append(f"stiff article/formal phrasing ({', '.join(stiff[:4])}) - rewrite into casual spoken Indonesian (aku/kamu)")
+        warns.append(f"stiff article/formal phrasing ({', '.join(stiff[:4])}) - rewrite into spoken Bang David Indonesian (gua/lu/kalian)")
+    if translate_hits:
+        warns.append(f"AI-translate Indonesian phrasing ({', '.join(translate_hits[:4])}) - rewrite naturally as spoken out loud")
     if filler_hits:
         warns.append(f"boring encyclopedia/background filler ({', '.join(filler_hits[:4])}) - cut trivia and jump straight to the tension")
     if slop_hits:
@@ -227,7 +247,7 @@ def check(text, names=(), sources=(), lo=100, hi=165, hook_min=60, mode="story",
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("script")
-    ap.add_argument("--format", choices=list(FORMATS), default="short", help="short (~45-55s)")
+    ap.add_argument("--format", choices=list(FORMATS), default="short", help="short (45-55s), reel (60-90s), deep (2-3m)")
     ap.add_argument("--words", help="explicit target range, e.g. 120-160 (overrides --format)")
     ap.add_argument("--mode", choices=["auto", "creator", "story", "news"], default="story")
     ap.add_argument("--hook-min", type=int, default=60)

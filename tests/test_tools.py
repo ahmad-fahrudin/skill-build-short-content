@@ -1,14 +1,19 @@
-"""Regression + Indonesian Shorts storytelling tests for create-script-short tools.
+"""Regression + Bang David style & standalone GPU TTS tests for create-script-short.
 
     python3 -m unittest discover -s tests -v
 """
-import json, os, subprocess, sys, tempfile, unittest
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "scripts")
 sys.path.insert(0, SCRIPTS)
 
-import hookscore, sourcekit, scriptcheck  # noqa: E402
+import generate_vo, hookscore, scriptcheck, sourcekit  # noqa: E402
 
 
 def run(tool, *args):
@@ -19,13 +24,44 @@ def run(tool, *args):
 
 class HookScore(unittest.TestCase):
     def test_units_stay_with_figures(self):
-        found = [m.group(0) for m in hookscore.CONCRETE.finditer("$500 in 3 days, 97% and 3x")]
-        self.assertEqual(found, ["$500", "3 days", "97%", "3x"])
+        found = [m.group(0) for m in hookscore.CONCRETE.finditer("$500 in 3 days, 97%, 18 ms and 3x")]
+        self.assertEqual(found, ["$500", "3 days", "97%", "18 ms", "3x"])
 
-    def test_bad_hook_below_good_hook(self):
-        good = hookscore.score("Kamu bakal kehilangan 40% fokus dalam 30 detik kalau lewatkan satu langkah ini?", mode="creator")[1]
-        bad = hookscore.score("Halo guys selamat datang kembali di channel saya hari ini luar biasa sekali.", mode="story")[1]
-        self.assertGreater(good, bad)
+    def test_consequence_contrast_beats_abstract_leaderboard(self):
+        david = hookscore.score(
+            "AI salah jawab, lu masih bisa protes. Tapi kalau AI salah proses refund pelanggan, yang protes finance.",
+            mode="story",
+        )
+        leaderboard = hookscore.score(
+            "AI baru ini ngalahin GPT 5 sama Gemini 3 di satu leaderboard riset dan nggak bisa diajak ngobrol.",
+            mode="story",
+        )
+        self.assertGreater(david[1], leaderboard[1])
+        self.assertEqual(david[2], "Consequence Contrast (David)")
+        self.assertGreaterEqual(david[1], 65)
+
+    def test_napkin_math_and_bs_callout_score_strong(self):
+        math_hook = hookscore.score(
+            "Kalau margin kalian 20% dan potongan marketplace 15%, itu 75% untung kalian udah dimakan.",
+            mode="news",
+        )
+        bs_hook = hookscore.score(
+            "Kalau dia beneran cuan miliaran dari AI, ngapain jualan kelas 300 ribu?",
+            mode="story",
+        )
+        self.assertGreaterEqual(math_hook[1], 65)
+        self.assertGreaterEqual(bs_hook[1], 60)
+
+    def test_aku_kamu_and_saya_anda_penalized(self):
+        good = hookscore.score(
+            "Kalau margin kalian 20% dan potongan marketplace 15%, 75% untung lu udah dimakan.",
+            mode="news",
+        )[1]
+        old = hookscore.score(
+            "Kalau margin kamu 20% dan potongan marketplace 15%, 75% untung aku udah dimakan.",
+            mode="news",
+        )[1]
+        self.assertGreater(good, old)
 
     def test_meta_news_hook_penalized_below_concrete_contrast(self):
         sharp = hookscore.score(
@@ -38,27 +74,6 @@ class HookScore(unittest.TestCase):
         )[1]
         self.assertGreater(sharp, meta)
         self.assertGreaterEqual(sharp, 65)
-
-    def test_indonesian_story_hook_scores_high(self):
-        good_id = hookscore.score(
-            "Lima puluh meter di bawah jalanan Tokyo, sirene banjir mulai berbunyi padahal langit di atas kering?",
-            mode="story",
-        )
-        bad_id = hookscore.score("Halo guys selamat datang kembali di channel saya hari ini luar biasa sekali.", mode="story")
-        self.assertGreater(good_id[1], bad_id[1])
-        self.assertGreaterEqual(good_id[1], 70)
-
-    def test_news_topic_first_hook_scores_high(self):
-        good_news = hookscore.score(
-            "Riset terbaru dari MIT menemukan bahwa mengandalkan AI terus-terusan menurunkan aktivitas otak 50%, dan dampaknya mulai terasa.",
-            mode="news",
-        )
-        bad_news = hookscore.score(
-            "Halo guys hari ini kita bakal bahas sebuah berita yang sangat menggemparkan dan luar biasa banget.",
-            mode="news",
-        )
-        self.assertGreater(good_news[1], bad_news[1])
-        self.assertGreaterEqual(good_news[1], 70)
 
     def test_cli_missing_file_fails(self):
         code, _, err = run("hookscore.py", "nope.txt")
@@ -82,66 +97,74 @@ class SourceKit(unittest.TestCase):
 
 
 class ScriptCheck(unittest.TestCase):
-    def test_casual_indonesian_short_with_digits_passes(self):
-        p1 = (
-            "Tahun 1998, ada 1 kapal selam riset mendadak hilang sinyal.\n"
-            "Kedalamannya 400 meter, padahal laut di atas lagi tenang banget.\n"
-            "Kru di atas kapal sempat ngira itu cuma gangguan biasa."
+    def test_formats_match_david_wpm(self):
+        self.assertEqual(scriptcheck.FORMATS["short"], (115, 165))
+        self.assertEqual(scriptcheck.FORMATS["reel"], (170, 260))
+        self.assertEqual(scriptcheck.FORMATS["deep"], (290, 520))
+
+    def test_bang_david_short_passes_cleanly(self):
+        b1 = (
+            "AI salah jawab, lu masih bisa protes.\n"
+            "Tapi kalau AI salah proses refund pelanggan, yang protes finance.\n"
+            "Makanya AI jago ngomong belum tentu boleh dikasih wewenang."
         )
-        p2 = (
-            "Masalahnya, log radio terakhir mereka nyatet suara ketukan logam.\n"
-            "Bunyinya berulang tiap 3 menit dari lambung kapal yang kosong.\n"
-            "Nggak masuk akal."
+        b2 = (
+            "Kalian pernah nggak lihat orang pamerin gedung karyawan AI 100% otomatis.\n"
+            "Katanya kita tinggal duduk santai, tapi ujungnya gimik jualan kelas."
         )
-        p3 = (
-            "Tapi pas tim penyelamat turun 12 jam kemudian, katup utamanya terkunci.\n"
-            "Semua catatan perjalanan juga udah hilang tanpa jejak."
+        b3 = (
+            "Masalahnya, model LLM bansos 10 dolar tuh udah cukup buat ngerjain tugas harian kalian.\n"
+            "Teman-teman bayangin aja, kalau dia beneran cuan miliaran dari AI, ngapain jualan kelas 300 ribu.\n"
+            "Bullshit itu."
         )
-        p4 = (
-            "Sampai hari ini kasusnya nggak pernah ditutup resmi oleh otoritas setempat.\n"
-            "Nggak ada yang bisa jelasin siapa yang ngunci pintu itu dari dalam.\n"
-            "Dan suara ketukan itu masih bikin aku merinding."
+        b4 = (
+            "Yang benar tuh kasih tiap agent 1 tugas simpel dengan pengawasan manusia yang jelas.\n"
+            "Anjir, fundamental aja nggak punya tapi jualan mimpi ke kalian semua tiap hari.\n"
+            "Itu sama kayak tukang kayu jualan PC gaming buat bikin konten."
         )
-        text = "\n\n".join([p1, p2, p3, p4])
-        r = scriptcheck.check(text, names=[], sources=["https://example.com/report"], mode="story")
+        r = scriptcheck.check("\n\n".join([b1, b2, b3, b4]), names=["LLM", "AI", "PC"], sources=["https://example.com"], mode="story")
         self.assertEqual(r["errors"], [])
         self.assertEqual(r["warnings"], [])
 
-    def test_formats_cli(self):
-        self.assertEqual(scriptcheck.FORMATS["short"], (100, 165))
+    def test_bang_david_reel_and_deep_ranges(self):
+        beat = (
+            "Kalau margin kalian 20% dan potongan marketplace 15%, itu 75% untung kalian udah dimakan.\n"
+            "Misalnya nih lu jual 100.000 dengan modal 80.000, jadi selisih awalnya cuma 20.000.\n"
+            "Begitu dipotong biaya platform 15.000, sisa 5.000 doang.\n"
+            "Boncos pelan-pelan.\n"
+            "Masalahnya banyak penjual nggak sadar hitungan kasar ini sebelum iklan mereka jalan terus.\n"
+            "Padahal kalian bisa arahin pembeli lama ke toko sendiri biar marginnya tetap sehat."
+        )
+        reel_text = "\n\n".join([beat] * 3)
+        r_reel = scriptcheck.check(reel_text, names=[], sources=["https://example.com"], lo=170, hi=260, mode="news")
+        self.assertEqual(r_reel["errors"], [])
+        self.assertEqual(r_reel["warnings"], [])
 
-    def test_rejects_banned_pronouns_and_meta_news_reporting(self):
-        b1 = "Kasus viral di Gunung ini bikin gue kaget karena lo pasti nggak nyangka harganya 30 juta."
-        b2 = "Menurut pengelola taman itu, kemarin dia sempat jalan kaki bareng suaminya sampai pos air saja."
-        b3 = "Padahal kata pengelola, sekarang dia justru sewa puluhan kru biar bisa sampai puncak dengan tenang."
-        r = scriptcheck.check("\n\n".join([b1, b2, b3]), names=["Gunung"], sources=["https://example.com"], lo=40, hi=250, hook_min=0, mode="story")
+        deep_text = "\n\n".join([beat] * 6)
+        r_deep = scriptcheck.check(deep_text, names=[], sources=["https://example.com"], lo=290, hi=520, mode="news")
+        self.assertEqual(r_deep["errors"], [])
+        self.assertEqual(r_deep["warnings"], [])
+
+    def test_rejects_aku_kamu_and_saya_anda_and_meta_news(self):
+        b1 = "Kasus viral ini bikin aku kaget karena kamu pasti nggak nyangka harganya 30 juta menurut pengelola."
+        b2 = "Saya rasa Anda juga tahu kalau kemarin dia sudah jalan kaki bareng suaminya sampai pos air."
+        b3 = "Padahal kata pengelola, sekarang dia justru sewa puluhan kru biar bisa sampai puncak tenang."
+        r = scriptcheck.check("\n\n".join([b1, b2, b3]), names=[], sources=["https://example.com"], lo=40, hi=250, hook_min=0, mode="story")
         joined = "\n".join(r["errors"])
         self.assertIn("banned pronoun", joined)
+        for pron in ("aku", "kamu", "saya", "anda"):
+            self.assertIn(pron, joined)
         self.assertIn("meta-news", joined)
         self.assertIn("newspaper-style attribution", joined)
 
-    def test_breath_line_beats_and_aku_kamu_pass(self):
-        b1 = (
-            "Tiket naik gunung itu cuma 50 ribu.\n"
-            "Tapi perempuan ini malah bayar 30 juta lebih biar ditandu ke puncak.\n"
-            "Sebelum kamu mikir dia lagi cedera, bukan.\n"
-            "Dia sehat."
-        )
-        b2 = (
-            "Di jalur yang bikin dengkul gemeter, aku lihat puluhan orang bekerja buat satu tamu.\n"
-            "Sepuluh orang khusus pikul tandu, ditambah 15 porter lokal yang bawa tenda dan logistik."
-        )
-        b3 = (
-            "Kenapa sampai segitunya?\n"
-            "Ternyata dulu dia pernah coba jalan kaki di jalur yang sama, tapi cuma kuat sampai pos air.\n"
-            "Jadi kali ini dia balik bawa 18 juta khusus tim tandu dan ratusan ribu buat porter."
-        )
-        b4 = (
-            "Aku aja masih nggak habis pikir, karena kabarnya setelah turun dia ngincar puncak gunung berikutnya."
-        )
-        r = scriptcheck.check("\n\n".join([b1, b2, b3, b4]), names=[], sources=["https://example.com"], mode="story")
-        self.assertEqual(r["errors"], [])
-        self.assertEqual(r["warnings"], [])
+    def test_warns_leaderboard_hook_and_ai_translate(self):
+        b1 = "AI baru ini ngalahin GPT 5 sama Gemini 3 di satu leaderboard riset tanpa ampun."
+        b2 = "Model ini dilatih buat menyenangkan manusia dan memberi probabilitas ke sistem belakang."
+        b3 = "Tapi kenyataannya bahasa kaku begitu malah bikin penonton langsung kabur dari video kalian."
+        r = scriptcheck.check("\n\n".join([b1, b2, b3]), names=["AI", "GPT", "Gemini"], sources=["https://example.com"], lo=30, hi=200, hook_min=0, mode="news")
+        joined = "\n".join(r["warnings"])
+        self.assertIn("leaderboard/benchmark hook", joined)
+        self.assertIn("AI-translate Indonesian phrasing", joined)
 
     def test_rejects_breathless_long_lines_and_comma_chains(self):
         b1 = "Anthropic baru saja membongkar jaringan penipuan lowongan sopir berbonus 15 ribu dolar di 20 negara yang terus mengancam nyawa para pelamar kerja sipil ke medan perang Ukraina."
@@ -150,8 +173,6 @@ class ScriptCheck(unittest.TestCase):
         r = scriptcheck.check("\n\n".join([b1, b2, b3]), names=["Anthropic", "HP"], sources=["https://example.com"], lo=40, hi=250, hook_min=0, mode="news")
         self.assertTrue(any("out of breath" in e for e in r["errors"]))
         self.assertTrue(any("breathless" in w or "comma chain" in w for w in r["warnings"]))
-        self.assertGreater(hookscore.brevity("Chatbot AI menjebak pelamar kerja lewat bonus 15 ribu dolar.", max_words=20),
-                           hookscore.brevity(b1, max_words=20))
 
     def test_warns_choppy_pantun_staccato_rhythm(self):
         b1 = "Anthropic baru ungkap jebakan Rusia.\nBonusnya 15 ribu dolar.\nUjungnya bukan kerja.\nTapi perang Ukraina."
@@ -161,7 +182,7 @@ class ScriptCheck(unittest.TestCase):
         self.assertTrue(any("pantun-like rhythm" in w for w in r["warnings"]))
 
     def test_warns_when_where_opening_and_missing_mid_turn(self):
-        p1 = "Kemarin aku di kantor dan meeting berjalan sangat membosankan tanpa ada keputusan penting dari bos sama sekali."
+        p1 = "Kemarin gua di kantor dan meeting berjalan sangat membosankan tanpa ada keputusan penting dari bos sama sekali."
         p2 = "Semua orang duduk diam mendengarkan penjelasan panjang dari awal sampai akhir acara berlangsung dengan sangat tenang."
         p3 = "Setelah acara selesai semua karyawan langsung pulang ke rumah masing masing untuk beristirahat sampai besok pagi."
         r = scriptcheck.check("\n\n".join([p1, p2, p3]), names=[], sources=["https://example.com"], lo=50, hi=250, hook_min=0, mode="story")
@@ -188,6 +209,42 @@ class ScriptCheck(unittest.TestCase):
         joined = "\n".join(r["warnings"])
         self.assertIn("boring encyclopedia/background filler", joined)
         self.assertIn("flat robotic rhythm", joined)
+
+
+class GenerateVO(unittest.TestCase):
+    def test_presets_present_and_standalone_gpu_only(self):
+        for k in ("id-david", "id-david-rant", "id-david-story"):
+            self.assertIn(k, generate_vo.PRESETS)
+        src = Path(SCRIPTS, "generate_vo.py").read_text(encoding="utf-8")
+        self.assertNotIn("create-video-content", src)
+        self.assertNotIn('device="cpu"', src)
+        self.assertNotIn("use_cuda=False", src)
+        self.assertIn("use_cuda=True", src)
+        self.assertIn('device="cuda"', src)
+
+    def test_parse_markdown_strips_wrapper_and_tags(self):
+        md = (
+            "# Judul Tajam Banget\n\n"
+            "**Caption:** Tes caption #ai\n\n"
+            "---\n\n"
+            "[mood tegas] AI salah jawab, lu masih bisa protes. [pause 0.5]\n\n"
+            "Tapi kalau salah proses refund, yang protes finance.\n\n"
+            "---\n\n"
+            "## Sumber\n"
+            "- [Contoh](https://example.com)\n"
+        )
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
+            f.write(md)
+            path = Path(f.name)
+        try:
+            beats = generate_vo.parse_script(path)
+            self.assertEqual(len(beats), 2)
+            self.assertEqual(beats[0]["text"], "AI salah jawab, lu masih bisa protes.")
+            self.assertAlmostEqual(beats[0]["pause_after"], 0.5)
+            self.assertEqual(beats[0]["rate"], "+14%")
+            self.assertEqual(beats[1]["text"], "Tapi kalau salah proses refund, yang protes finance.")
+        finally:
+            path.unlink()
 
 
 if __name__ == "__main__":

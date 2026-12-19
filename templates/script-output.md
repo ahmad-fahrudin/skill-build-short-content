@@ -1,17 +1,19 @@
 # [Judul Tajam]
 
-**Caption:** 1–2 kalimat singkat pemicu komentar atau rasa penasaran + 2–3 tagar relevan.
+**Caption:** 1–2 kalimat singkat pemicu debat/komentar + 2–3 tagar relevan.
 
 ---
 
-Baris pembuka 1 (0–4 detik, ~10–17 kata yang mengalir dalam 1 napas): langsung lempar adegan, kontras, atau temuan inti tanpa salam dan tanpa label meta ("kasus viral", "fenomena ini").
-Baris pembuka 2: lanjutkan dengan pembalik ekspektasi atau dampak nyatanya dalam 1 kalimat wajar (jangan dipotong patah-patah kayak pantun).
+Beat 1 (Hook 0–4 detik, 8–17 kata per baris): lempar kontras konsekuensi harian, hitungan kasar yang menohok, atau *BS call-out* langsung — tanpa salam, tanpa label meta ("kasus viral"), dan tanpa leaderboard abstrak.
+Lanjutkan dalam 1 kalimat wajar yang langsung ngebalik ekspektasi atau ngasih posisi tegas.
 
-Beat 2 (gambarkan adegan nyatanya dalam 2–3 kalimat mengalir 8–17 kata per tarikan napas): fokus ke 1 angle cerita, sambung gagasan yang erat dengan konektor lisan (*padahal, soalnya, sampai*), dan hindari detail administratif.
+Beat 2 (Konteks & analogi membumi, 1–3 kalimat mengalir 8–17 kata): terjemahkan istilah rumit jadi perumpamaan warung atau kehidupan sehari-hari biar penonton langsung nangkep tanpa mikir berat.
 
-Beat 3 (masuk ke titik balik pakai *tapi*, *ternyata*, *padahal*, atau *masalahnya*): ungkap motif atau angka paling spesifik dari `research.md` dalam kalimat lisan yang enak diucapkan dengan gaya ngobrol `aku/kamu`.
+Beat 3 (Masalahnya / twist & bukti konkret): masuk pakai *masalahnya*, *tapi*, *padahal*, atau *ternyata*. Lempar angka pasti atau hitungan kasar dari `research.md` pakai gaya ngobrol `gua / lu / kalian`.
 
-Beat 4 (klimaks singkat + 1 kalimat pemungkas): tutup dengan 1 fakta ironis atau twist penutup yang menempel di kepala—bukan rangkuman panjang atau ajakan follow.
+Beat 4 (Contoh dunia nyata — opsional di `short`, wajib di `reel` & `deep`): kasih 1 simulasi atau kejadian nyata yang gampang dibayangin, bukan teori ngawang atau bahasa terjemahan AI.
+
+Beat 5 (Punchline / takeaway tajam): tutup pakai 1–2 kalimat sikap tegas, ironi, atau langkah simpel yang nempel di kepala — bukan rangkuman panjang atau khotbah.
 
 ---
 

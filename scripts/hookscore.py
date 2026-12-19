@@ -22,23 +22,23 @@ FILLER = {
     "guys", "hey", "welcome", "today", "video", "subscribe", "channel",
     # Indonesian
     "halo", "hai", "guys", "selamat", "datang", "kembali", "konten", "kali", "ini", "subscribe",
-    "dukung", "pokoknya", "sebenernya", "sebenarnya", "jujur", "basa", "basi",
+    "dukung", "pokoknya", "sebenernya", "sebenarnya", "basa", "basi",
 }
 VAGUE = {
     # English
     "amazing", "incredible", "insane", "crazy", "huge", "massive", "game", "changer", "secret",
     "powerful", "ultimate", "best", "revolutionary", "mind", "blowing", "unbelievable",
     # Indonesian
-    "luar", "biasa", "gila", "parah", "heboh", "dahsyat", "rahasia", "terbaik", "terhebat",
+    "luar", "biasa", "heboh", "dahsyat", "rahasia", "terbaik", "terhebat",
     "menggemparkan", "epik", "spektakuler", "terbongkar", "fenomenal",
 }
 
 # Concrete numbers and units (EN + ID)
 CONCRETE = re.compile(
     r"(?<![\w$])[$£€Rp]?\d[\d,.]*"
-    r"(\s?(%|persen\b|k\b|m\b|x\b|h\b|"
+    r"(\s?(%|persen\b|k\b|m\b|x\b|h\b|ms\b|"
     r"(second|minute|hour|day|week|month|year|meter|kilometer|foot|feet|mile)s?\b|"
-    r"(detik|menit|jam|hari|minggu|bulan|tahun|meter|kilometer|kaki|mil)\b))?",
+    r"(detik|menit|jam|hari|minggu|bulan|tahun|meter|kilometer|kaki|mil|dolar|ribu|juta|miliar|triliun|rb)\b))?",
     re.I,
 )
 SPELLED = re.compile(
@@ -49,15 +49,20 @@ SPELLED = re.compile(
     r"puluh|ratus|seratus|ribu|seribu|juta|miliar|triliun|setengah|lusin)\b",
     re.I,
 )
-YOU = re.compile(r"\b(you|your|you're|youre|yourself|kamu|kalian|kita|aku|bayangkan|imagine)\b", re.I)
-BANNED_PRONOUN = re.compile(r"\b(gue|gw|lo|lu|elu|saya|anda)\b", re.I)
+YOU = re.compile(r"\b(you|your|you're|youre|yourself|gua|gue|lu|lo|kalian|kita|teman-teman|bayangin|bayangkan|imagine)\b", re.I)
+BANNED_PRONOUN = re.compile(r"\b(aku|kamu|saya|anda)\b", re.I)
+LEADERBOARD_HOOK = re.compile(
+    r"\b((?:ngalahin|mengalahkan).{0,55}\b(?:leaderboard|benchmark|riset)\b|"
+    r"di satu leaderboard|skor benchmark|nilai benchmark)\b",
+    re.I,
+)
 META_NEWS = re.compile(
     r"\b(kasus viral|fenomena ini|berita terbaru|berita viral|cerita ini|kisah ini|fakta unik|fakta menarik|"
     r"topik ini|kejadian ini|video viral|heboh di media sosial|bikin geleng-geleng|netizen ramai|warganet heboh|"
     r"menurut laporan|kata pengelola)\b",
     re.I,
 )
-CONTRAST_TURN = re.compile(r"\b(tapi|padahal|ternyata|malah|justru|bukan|sebelum kamu)\b", re.I)
+CONTRAST_TURN = re.compile(r"\b(tapi|padahal|ternyata|malah|justru|bukan|sebelum lu|sebelum lo|sebelum kalian|makanya)\b", re.I)
 SCENE_ANCHOR = re.compile(
     r"\b(at|in|inside|beneath|under|before|during|midnight|dawn|"
     r"di|pada|dalam|bawah|atas|tengah|saat|ketika|menjelang|sebelum|pukul|jam|malam|dini)\b",
@@ -73,7 +78,8 @@ STAKE = re.compile(
     r"alarm|jebol|bocor|retak|meledak|terbakar|darurat|krisis|ancaman|mengancam|terancam|meletus|gempa|badai|terkunci|"
     r"dampak(?:nya)?|berdampak|mengubah|berubah|turun|menurun(?:kan)?|penurunan|naik|kenaikan|pangkas|memangkas|"
     r"dilarang|melarang|ketar-ketir|tergantikan|menggantikan|terpaksa|mempengaruhi|berhenti|"
-    r"biaya|ongkos|bayar|membayar|keluar|mengeluarkan|taruhan|nekat)\b",
+    r"biaya|ongkos|bayar|membayar|keluar|mengeluarkan|taruhan|nekat|"
+    r"untung|margin|potongan|dimakan|komisi|boncos|boros|token|protes|refund|wewenang|ngaco|gimik|gimmick|slop|bullshit|bohong|cuan)\b",
     re.I,
 )
 NEWS_SIGNAL = re.compile(
@@ -86,7 +92,7 @@ NEWS_SIGNAL = re.compile(
 CURIOSITY = re.compile(
     r"\b(why|how|what|which|until|before|but|yet|nobody|almost|except|reason|actually|oddly|strangely|"
     r"suddenly|without|secretly|final|last|impossible|unexplained|"
-    r"kenapa|mengapa|bagaimana|apa|siapa|kapan|sampai|hingga|sebelum|tapi|tetapi|namun|padahal|"
+    r"kenapa|mengapa|ngapain|bagaimana|apa|siapa|kapan|sampai|hingga|sebelum|tapi|tetapi|namun|padahal|"
     r"ternyata|anehnya|janggal|kejanggalan|misteri|misterius|sebenarnya|kecuali|justru|tak|tidak|"
     r"tanpa|mustahil|terakhir|mendadak|tiba-tiba|seketika|drastis|diam-diam)\b",
     re.I,
@@ -106,8 +112,13 @@ def specificity(t):
     vague = sum(1 for x in w if x in VAGUE)
     filler = sum(1 for x in w if x in FILLER)
     meta = len(META_NEWS.findall(t))
-    s = 34 + nums * 22 - vague * 16 - filler * 5 - meta * 20
-    s += min(18, 6 * sum(1 for x in t.split()[1:] if x[:1].isupper()))
+    lb_pen = len(LEADERBOARD_HOOK.findall(t)) * 18
+    s = 34 + nums * 22 - vague * 16 - filler * 5 - meta * 20 - lb_pen
+    toks = t.split()
+    proper_cnt = sum(1 for x in toks[1:] if x[:1].isupper())
+    if toks and re.match(r"^[A-Z]{2,5}\b", toks[0]):
+        proper_cnt += 1
+    s += min(18, 6 * proper_cnt)
     return max(0, min(100, s))
 
 
@@ -138,7 +149,8 @@ def curiosity(t, story_hit=False):
     q = 18 if t.strip().endswith("?") else 0
     story_bonus = 14 if story_hit else 0
     closed = -18 if CLOSED.search(t) else 0
-    return max(0, min(100, 24 + n * 17 + q + story_bonus + closed))
+    lb_pen = len(LEADERBOARD_HOOK.findall(t)) * 16
+    return max(0, min(100, 24 + n * 17 + q + story_bonus + closed - lb_pen))
 
 
 def news_clarity(t):
@@ -199,7 +211,7 @@ def score(t, mode="auto"):
             "BREVITY": brevity(t),
         }
     vals = list(parts.values())
-    penalty = len(META_NEWS.findall(t)) * 14 + len(BANNED_PRONOUN.findall(t)) * 12
+    penalty = len(META_NEWS.findall(t)) * 14 + len(BANNED_PRONOUN.findall(t)) * 12 + len(LEADERBOARD_HOOK.findall(t)) * 14
     verdict = max(0, round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals)) - penalty)
     return parts, verdict, name, hits
 
@@ -210,7 +222,7 @@ def band(v):
 
 FIX = {
     "SPECIFICITY": "swap one adjective for a number, a name, a place, or a date",
-    "ADDRESS": "say 'you'/'kamu' early or switch to --mode story for cold-open immersion",
+    "ADDRESS": "use Bang David's pronouns ('gua'/'lu'/'kalian') early or switch to --mode story for cold-open immersion",
     "CLARITY": "name the exact subject, study/source, and what happened in the first sentence",
     "IMMERSION": "anchor a concrete place, time, person, or sensory detail in the first line",
     "STAKES": "name what is at risk, lost, changed, or impacted by this event",
